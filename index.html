@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Broccoli Sprouts | Business Startup Pipeline</title>
+  <style>
+    /* ========== CSS ========== */
+    :root {
+      --sprout-green: #4a7c59;
+      --dark-green: #2d4a35;
+      --cream: #f5f0e6;
+      --warm-brown: #8b6914;
+      --terracotta: #c9693c;
+      --charcoal: #2d2d2d;
+      --mustard: #d4a533;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      background: var(--dark-green);
+      color: var(--cream);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--mustard);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .header-brand span {
+      font-size: 2rem;
+    }
+
+    .header-title {
+      font-size: 1.5rem;
+      font-family: Georgia, serif;
+      letter-spacing: 0.5px;
+    }
+
+    .header-tagline {
+      font-size: 0.7rem;
+      opacity: 0.8;
+      font-style: italic;
+    }
+
+    .nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--cream);
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-family: Georgia, serif;
+      font-size: 0.9rem;
+      border-radius: 2px;
+    }
+
+    .nav-btn.active {
+      background: var(--mustard);
+      color: var(--charcoal);
+    }
+
+    /* Main Content */
+    main {
+      flex: 1;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Home View */
+    .hero {
+      background: linear-gradient(135deg, var(--sprout-green) 0%, var(--dark-green) 100%);
+      color: var(--cream);
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      font-family: Georgia, serif;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .btn-primary {
+      background: var(--mustard);
+      color: var(--charcoal);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-family: Georgia, serif;
+      cursor: pointer;
+      border-radius: 3px;
+      font-weight: bold;
+    }
+
+    .pillars {
+      padding: 3rem 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .pillar-card {
+      background: white;
+      padding: 2rem;
+      border: 1px solid var(--sprout-green);
+      border-top: 4px solid var(--sprout-green);
+    }
+
+    .pillar-card:nth-child(2) {
+      border-color: var(--terracotta);
+    }
+
+    .pillar-card:nth-child(3) {
+      border-color: var(--mustard);
+    }
+
+    .pillar-card span {
+      font-size: 2rem;
+    }
+
+    .pillar-card h3 {
+      font-family: Georgia, serif;
+      color: var(--dark-green);
+      margin-top: 1rem;
+    }
+
+    .pillar-card p {
+      color: var(--charcoal);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .tagline-bar {
+      background: var(--warm-brown);
+      color: var(--cream);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .tagline-bar p {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+
+    .tagline-bar .location {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      opacity: 0.8;
+      font-style: normal;
+    }
+
+    /* Pipeline View */
+    .pipeline-container {
+      background: var(--cream);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .pipeline-content {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .progress-bar {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .progress-step {
+      width: 40px;
+      height: 6px;
+      background: #ddd;
+      border-radius: 3px;
+    }
+
+    .progress-step.active {
+      background: var(--sprout-green);
+    }
+
+    .question-card {
+      background: white;
+      border: 2px solid var(--sprout-green);
+      padding: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .question-card h2 {
+      font-family: Georgia, serif;
+      color: var(--dark-green);
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .question-card .subtext {
+      color: var(--charcoal);
+      opacity: 0.7;
+      font-style: italic;
+      margin-bottom: 2rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .option-btn {
+      background: var(--cream);
+      border: 1px solid var(--sprout-green);
+      padding: 1.25rem;
+      text-align: left;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover {
+      background: var(--sprout-green);
+      color: var(--cream);
+    }
+
+    .option-btn .label {
+      font-family: Georgia, serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .option-btn .desc {
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    .back-btn {
+      background: transparent;
+      border: none;
+      color: var(--sprout-green);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    /* Results View */
+    .results-header {
+      background: var(--dark-green);
+      color: var(--cream);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .results-header h2 {
+      font-family: Georgia, serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .results-meta {
+      display: flex;
+      gap: 2rem;
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .steps-card {
+      background: white;
+      border: 1px solid var(--sprout-green);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .steps-card h3 {
+      font-family: Georgia, serif;
+      color: var(--dark-green);
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--mustard);
+      padding-bottom: 0.5rem;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #eee;
+    }
+
+    .step-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      background: var(--sprout-green);
+      color: var(--cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .step-item h4 {
+      font-family: Georgia, serif;
+      color: var(--charcoal);
+      margin-bottom: 0.25rem;
+    }
+
+    .step-item p {
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      opacity: 0.8;
+    }
+
+    .step-item a {
+      color: var(--sprout-green);
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      display: inline-block;
+    }
+
+    .resources-card {
+      background: white;
+      border: 1px solid var(--terracotta);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .resources-card h3 {
+      font-family: Georgia, serif;
+      color: var(--dark-green);
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--terracotta);
+      padding-bottom: 0.5rem;
+    }
+
+    .resource-item {
+      margin-bottom: 1rem;
+    }
+
+    .resource-item strong {
+      color: var(--charcoal);
+    }
+
+    .resource-item p {
+      font-size: 0.9rem;
+      color: var(--charcoal);
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--sprout-green);
+      border: 1px solid var(--sprout-green);
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      font-family: Georgia, serif;
+    }
+
+    .btn-solid {
+      background: var(--sprout-green);
+      color: var(--cream);
+      border: none;
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      font-family: Georgia, serif;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .footer span {
+      font-size: 1.5rem;
+    }
+
+    .footer p {
+      font-family: Georgia, serif;
+    }
+
+    .footer .small {
+      font-size: 0.8rem;
+      opacity: 0.7;
+    }
+
+    .footer .tiny {
+      font-size: 0.75rem;
+      opacity: 0.5;
+      margin-top: 1rem;
+    }
+
+    .footer-donate {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(245, 240, 230, 0.2);
+    }
+
+    .footer-donate a {
+      display: inline-block;
+      background: var(--terracotta);
+      color: var(--cream);
+      text-decoration: none;
+      padding: 0.6rem 1.5rem;
+      font-family: Georgia, serif;
+      font-size: 0.9rem;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+
+    .footer-donate a:hover {
+      background: #b85a30;
+    }
+
+    .footer-donate .donate-context {
+      font-size: 0.78rem;
+      opacity: 0.7;
+      margin-top: 0.5rem;
+      line-height: 1.4;
+    }
+
+    /* Post-pipeline donation callout */
+    .donate-callout {
+      background: linear-gradient(135deg, var(--cream) 0%, #fff9e6 100%);
+      border: 2px solid var(--terracotta);
+      border-left: 5px solid var(--terracotta);
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .donate-callout h3 {
+      font-family: Georgia, serif;
+      color: var(--dark-green);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .donate-callout p {
+      color: var(--charcoal);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      max-width: 500px;
+      margin: 0 auto 1.25rem auto;
+    }
+
+    .donate-callout a {
+      display: inline-block;
+      background: var(--terracotta);
+      color: var(--cream);
+      text-decoration: none;
+      padding: 0.75rem 2rem;
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+
+    .donate-callout a:hover {
+      background: #b85a30;
+    }
+
+    .donate-callout .donate-note {
+      font-size: 0.78rem;
+      color: var(--charcoal);
+      opacity: 0.6;
+      margin-top: 0.75rem;
+    }
+
+    /* Utility */
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-brand" onclick="showView('home')">
+      <span>🥦</span>
+      <div>
+        <div class="header-title">Broccoli Sprouts</div>
+        <div class="header-tagline">Brevard's Guide to Growing Your Own Business</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <button class="nav-btn" data-view="pipeline" onclick="showView('pipeline')">Pipeline</button>
+      <button class="nav-btn" data-view="magazine" onclick="showView('magazine')">Magazine</button>
+      <button class="nav-btn" data-view="community" onclick="showView('community')">Community</button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Home View -->
+    <div id="home-view" class="view active">
+      <section class="hero">
+        <div class="hero-content">
+          <h2>Start Something in Transylvania County</h2>
+          <p>Whether you're dreaming of a storefront on Main Street, a cooperative maker space, or a nonprofit that serves your neighbors, we'll help you figure out the first steps.</p>
+          <button class="btn-primary" onclick="showView('pipeline')">Start the Pipeline →</button>
+        </div>
+      </section>
+      <section class="pillars" style="background: var(--cream);">
+        <div class="pillar-card">
+          <span>🌿</span>
+          <h3>The Pipeline</h3>
+          <p>A decision tree that walks you through "what kind of business?" to "here's exactly what to file in NC and Transylvania County."</p>
+        </div>
+        <div class="pillar-card">
+          <span>📰</span>
+          <h3>The Magazine</h3>
+          <p>Interviews with local entrepreneurs, practical guides, and the kind of weird wisdom you'd find in a Farmer's Almanac, but for business.</p>
+        </div>
+        <div class="pillar-card">
+          <span>🏘️</span>
+          <h3>Community Resources</h3>
+          <p>Maker spaces, micro-loans, apprenticeships, and cooperative ownership opportunities. Building a local economy together.</p>
+        </div>
+      </section>
+      <section class="tagline-bar">
+        <p>"Growing local businesses like we grow local food: with patience, community, and good soil."</p>
+        <p class="location">Brevard, NC • Transylvania County • The Land of Waterfalls</p>
+      </section>
+    </div>
+
+    <!-- Pipeline View -->
+    <div id="pipeline-view" class="view">
+      <div class="pipeline-container">
+        <div class="pipeline-content">
+          <div class="progress-bar">
+            <div class="progress-step active" id="prog-0"></div>
+            <div class="progress-step" id="prog-1"></div>
+            <div class="progress-step" id="prog-2"></div>
+          </div>
+          <div class="question-card">
+            <h2 id="question-title">What kind of business are you thinking about?</h2>
+            <p class="subtext" id="question-subtext">Don't worry if you're not 100% sure yet. We'll figure it out together.</p>
+            <div class="options" id="options-container">
+              <!-- Options populated by JS -->
+            </div>
+          </div>
+          <button class="back-btn hidden" id="back-btn" onclick="goBack()">← Go back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results View -->
+    <div id="results-view" class="view">
+      <div class="pipeline-container">
+        <div class="pipeline-content">
+          <div class="results-header" id="results-header">
+            <h2 id="results-title">Loading...</h2>
+            <div class="results-meta">
+              <span id="results-timeline">⏱️ --</span>
+              <span id="results-cost">💵 --</span>
+            </div>
+          </div>
+          <div class="steps-card">
+            <h3>Step-by-Step Process</h3>
+            <div id="steps-container"></div>
+          </div>
+          <div class="resources-card">
+            <h3>Local Resources in Transylvania County</h3>
+            <div id="resources-container"></div>
+          </div>
+          <div class="donate-callout">
+            <h3>🧡 Support Survivors in Transylvania County</h3>
+            <p>SAFE Inc. of Transylvania County provides shelter, counseling, court advocacy, and independent living support for survivors of domestic violence and sexual assault. If this pipeline helped you take a step forward, consider helping someone else do the same.</p>
+            <a href="https://givebutter.com/trsWDU" target="_blank" rel="noopener noreferrer">Donate to SAFE →</a>
+            <p class="donate-note">SAFE Inc. is a 501(c)(3) nonprofit. Donations are tax-deductible. • EIN: 58-1640904</p>
+          </div>
+          <div class="actions">
+            <button class="btn-outline" onclick="resetPipeline()">Start Over</button>
+            <button class="btn-solid" onclick="showView('community')">Explore Community Resources</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Magazine View -->
+    <div id="magazine-view" class="view">
+      <div class="pipeline-container">
+        <div class="pipeline-content" style="max-width: 900px;">
+          <div style="text-align: center; margin-bottom: 3rem; padding-bottom: 2rem; border-bottom: 3px double var(--dark-green);">
+            <p style="font-size: 0.8rem; letter-spacing: 3px; color: var(--warm-brown);">VOLUME 1 • ISSUE 1 • BREVARD, NC</p>
+            <h2 style="font-family: Georgia, serif; font-size: 2.5rem; color: var(--dark-green);">BROCCOLI SPROUTS</h2>
+            <p style="font-style: italic; color: var(--charcoal);">Local Entrepreneurship • Practical Wisdom • Community Stories</p>
+            <p style="font-size: 0.85rem; color: var(--terracotta); margin-top: 1rem;">Part Craigslist. Part Farmer's Almanac. Part Mad Magazine.</p>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;">
+            <article style="background: white; padding: 1.5rem; border: 1px solid #ddd;">
+              <div style="font-size: 2.5rem;">🌶️</div>
+              <span style="font-size: 0.7rem; color: var(--terracotta); letter-spacing: 1px; text-transform: uppercase;">Maker Stories</span>
+              <h3 style="font-family: Georgia, serif; color: var(--dark-green); font-size: 1.1rem; margin-top: 0.5rem;">From Kitchen Table to Main Street</h3>
+              <p style="font-size: 0.9rem; color: var(--charcoal); opacity: 0.7;">How Sarah turned her hot sauce hobby into a Brevard storefront</p>
+            </article>
+            <article style="background: white; padding: 1.5rem; border: 1px solid #ddd;">
+              <div style="font-size: 2.5rem;">💰</div>
+              <span style="font-size: 0.7rem; color: var(--terracotta); letter-spacing: 1px; text-transform: uppercase;">Practical Guides</span>
+              <h3 style="font-family: Georgia, serif; color: var(--dark-green); font-size: 1.1rem; margin-top: 0.5rem;">The Real Cost of Starting Up in TC</h3>
+              <p style="font-size: 0.9rem; color: var(--charcoal); opacity: 0.7;">Breaking down fees, permits, and hidden expenses</p>
+            </article>
+            <article style="background: white; padding: 1.5rem; border: 1px solid #ddd;">
+              <div style="font-size: 2.5rem;">🤝</div>
+              <span style="font-size: 0.7rem; color: var(--terracotta); letter-spacing: 1px; text-transform: uppercase;">Perspectives</span>
+              <h3 style="font-family: Georgia, serif; color: var(--dark-green); font-size: 1.1rem; margin-top: 0.5rem;">Why I Chose Cooperative Over LLC</h3>
+              <p style="font-size: 0.9rem; color: var(--charcoal); opacity: 0.7;">A candid look at shared ownership after two years</p>
+            </article>
+            <article style="background: white; padding: 1.5rem; border: 1px solid #ddd;">
+              <div style="font-size: 2.5rem;">🗺️</div>
+              <span style="font-size: 0.7rem; color: var(--terracotta); letter-spacing: 1px; text-transform: uppercase;">Local Intel</span>
+              <h3 style="font-family: Georgia, serif; color: var(--dark-green); font-size: 1.1rem; margin-top: 0.5rem;">Transylvania County Resource Map</h3>
+              <p style="font-size: 0.9rem; color: var(--charcoal); opacity: 0.7;">Every free business resource within 20 miles</p>
+            </article>
+          </div>
+          <div style="background: #fff9e6; border: 2px solid #ddd; padding: 1.5rem; margin-top: 2rem; font-family: Courier, monospace;">
+            <h4 style="font-size: 0.9rem; border-bottom: 1px solid #ccc; padding-bottom: 0.5rem; margin-bottom: 1rem;">COMMUNITY BULLETIN BOARD</h4>
+            <p>☆ SEEKING: Partners for women's craft cooperative. Contact SAFE office.</p>
+            <p>☆ FREE WORKSHOP: "Filing Your LLC in NC" - Sat 2/15 @ Library</p>
+            <p>☆ SPACE AVAILABLE: Shared kitchen time at community center</p>
+            <p>☆ MENTOR NEEDED: First-generation business owner seeking guidance</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Community View -->
+    <div id="community-view" class="view">
+      <div class="pipeline-container">
+        <div class="pipeline-content">
+          <div style="text-align: center; margin-bottom: 3rem;">
+            <h2 style="font-family: Georgia, serif; font-size: 2rem; color: var(--dark-green);">Community Resources</h2>
+            <p style="color: var(--charcoal); max-width: 500px; margin: 0 auto; line-height: 1.6;">Building Transylvania County's local economy together through shared resources, cooperative ownership, and mutual support.</p>
+          </div>
+          <div style="display: grid; gap: 1.5rem; margin-bottom: 3rem;">
+            <div style="background: white; border: 1px solid var(--sprout-green); padding: 1.5rem; display: flex; gap: 1.5rem; align-items: flex-start;">
+              <span style="font-size: 2.5rem;">🔧</span>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <h3 style="font-family: Georgia, serif; color: var(--dark-green);">Upcycle Maker Space</h3>
+                  <span style="font-size: 0.75rem; padding: 0.25rem 0.75rem; background: var(--mustard); border-radius: 2px;">Coming Soon</span>
+                </div>
+                <p style="color: var(--charcoal); line-height: 1.5;">Shared tools, materials, and workspace for crafters and makers</p>
+              </div>
+            </div>
+            <div style="background: white; border: 1px solid var(--sprout-green); padding: 1.5rem; display: flex; gap: 1.5rem; align-items: flex-start;">
+              <span style="font-size: 2.5rem;">💵</span>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <h3 style="font-family: Georgia, serif; color: var(--dark-green);">Micro-Loan Circle</h3>
+                  <span style="font-size: 0.75rem; padding: 0.25rem 0.75rem; background: var(--terracotta); color: white; border-radius: 2px;">In Development</span>
+                </div>
+                <p style="color: var(--charcoal); line-height: 1.5;">Peer lending for startup costs under $5,000</p>
+              </div>
+            </div>
+            <div style="background: white; border: 1px solid var(--sprout-green); padding: 1.5rem; display: flex; gap: 1.5rem; align-items: flex-start;">
+              <span style="font-size: 2.5rem;">📚</span>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <h3 style="font-family: Georgia, serif; color: var(--dark-green);">Apprenticeship Network</h3>
+                  <span style="font-size: 0.75rem; padding: 0.25rem 0.75rem; background: var(--sprout-green); color: white; border-radius: 2px;">Active</span>
+                </div>
+                <p style="color: var(--charcoal); line-height: 1.5;">Learn hard skills from local business owners</p>
+              </div>
+            </div>
+            <div style="background: white; border: 1px solid var(--sprout-green); padding: 1.5rem; display: flex; gap: 1.5rem; align-items: flex-start;">
+              <span style="font-size: 2.5rem;">🧵</span>
+              <div style="flex: 1;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <h3 style="font-family: Georgia, serif; color: var(--dark-green);">Cooperative Fashion Collective</h3>
+                  <span style="font-size: 0.75rem; padding: 0.25rem 0.75rem; background: var(--terracotta); border-radius: 2px;">Seeking Members</span>
+                </div>
+                <p style="color: var(--charcoal); line-height: 1.5;">Women-owned fashion and craft cooperative</p>
+              </div>
+            </div>
+          </div>
+          <div style="background: var(--sprout-green); color: var(--cream); padding: 2rem; text-align: center;">
+            <h3 style="font-family: Georgia, serif; margin-bottom: 1rem;">Our Vision</h3>
+            <p style="max-width: 600px; margin: 0 auto; line-height: 1.7;">We envision cooperatively-owned women's fashion and craft spaces, upcycle maker spaces, and hard-skills teaching through apprenticeship, offering opportunities for business ownership through micro-loans to community members ready to build something of their own.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>🥦</span>
+    <p>Broccoli Sprouts</p>
+    <p class="small">Brevard, NC • Transylvania County • Growing Local Business</p>
+    <div class="footer-donate">
+      <a href="https://givebutter.com/trsWDU" target="_blank" rel="noopener noreferrer">🧡 Donate to SAFE</a>
+      <p class="donate-context">Supporting survivors of domestic violence &amp; sexual assault in Transylvania County since 1985.</p>
+    </div>
+    <p class="tiny">A project connecting media entrepreneurship, community resources, and local economy.</p>
+  </footer>
+
+  <script>
+    /* ========== JavaScript ========== */
+
+    // Decision tree data
+    const decisionTree = {
+      start: {
+        question: "What kind of business are you thinking about?",
+        subtext: "Don't worry if you're not 100% sure yet. We'll figure it out together.",
+        options: [
+          { id: 'nonprofit', label: '🌱 Nonprofit / Community Organization', desc: 'Serving a mission, not shareholders' },
+          { id: 'forprofit', label: '🏪 For-Profit Business', desc: 'Selling goods or services for income' },
+          { id: 'cooperative', label: '🤝 Cooperative / Collective', desc: 'Worker or member-owned enterprise' },
+          { id: 'unsure', label: '🤔 Not sure yet...', desc: "Let's explore what fits your vision" }
+        ]
+      },
+      nonprofit: {
+        question: "What's the scope of your nonprofit?",
+        subtext: "This helps determine the right structure and filing requirements.",
+        options: [
+          { id: 'nonprofit-501c3', label: '501(c)(3) Charitable', desc: 'Educational, charitable, religious, or scientific purposes' },
+          { id: 'nonprofit-501c4', label: '501(c)(4) Social Welfare', desc: 'Civic leagues, advocacy, community benefit' },
+          { id: 'nonprofit-fiscal', label: 'Fiscal Sponsorship First', desc: 'Start under an existing nonprofit umbrella' },
+          { id: 'nonprofit-informal', label: 'Informal / Unincorporated', desc: 'Community group without formal structure (yet)' }
+        ]
+      },
+      forprofit: {
+        question: "How do you want to structure ownership?",
+        subtext: "Each has different tax implications and liability protections under NC law.",
+        options: [
+          { id: 'forprofit-sole', label: 'Sole Proprietorship', desc: 'Simplest option, you ARE the business' },
+          { id: 'forprofit-llc', label: 'LLC (Limited Liability Company)', desc: 'Personal asset protection, flexible taxes' },
+          { id: 'forprofit-partnership', label: 'Partnership', desc: 'Two or more owners sharing profits/losses' },
+          { id: 'forprofit-corp', label: 'Corporation (S-Corp or C-Corp)', desc: 'More complex, but scalable structure' }
+        ]
+      },
+      cooperative: {
+        question: "What type of cooperative fits your vision?",
+        subtext: "Transylvania County has growing interest in cooperative enterprises.",
+        options: [
+          { id: 'coop-worker', label: 'Worker Cooperative', desc: 'Employees own and govern the business together' },
+          { id: 'coop-consumer', label: 'Consumer Cooperative', desc: 'Members own and benefit from the business' },
+          { id: 'coop-producer', label: 'Producer Cooperative', desc: 'Independent producers pool resources' },
+          { id: 'coop-multi', label: 'Multi-Stakeholder Coop', desc: 'Workers, consumers, and community share ownership' }
+        ]
+      },
+      unsure: {
+        question: "Let's start with what you know...",
+        subtext: "Answer honestly, there are no wrong answers here.",
+        options: [
+          { id: 'unsure-product', label: 'I want to make/sell something', desc: 'Physical products, crafts, food, goods' },
+          { id: 'unsure-service', label: 'I want to offer a service', desc: 'Skills, consulting, care, expertise' },
+          { id: 'unsure-community', label: 'I want to serve my community', desc: 'Address a local need or problem' },
+          { id: 'unsure-creative', label: 'I have a creative vision', desc: 'Art, media, performance, content' }
+        ]
+      }
+    };
+
+    // Results data
+    const localGuidance = {
+      'nonprofit-501c3': {
+        title: '501(c)(3) Nonprofit in Transylvania County',
+        timeline: '3-6 months for full status',
+        cost: '$335-$660 minimum',
+        steps: [
+          { title: 'Articles of Incorporation', desc: 'File with NC Secretary of State ($60 fee)', link: 'https://www.sosnc.gov/divisions/business_registration' },
+          { title: 'Obtain EIN', desc: 'Free from IRS, needed for bank accounts', link: 'https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online' },
+          { title: 'Draft Bylaws', desc: 'Internal rules for governance and operations' },
+          { title: 'Form Board of Directors', desc: 'NC requires at least 3 board members' },
+          { title: 'File Form 1023 or 1023-EZ', desc: 'Apply for federal tax-exempt status ($275-$600)' },
+          { title: 'NC Tax Exemption', desc: 'Apply for state sales tax exemption separately' }
+        ],
+        resources: [
+          { name: 'Blue Ridge Community Foundation', desc: 'Local foundation supporting nonprofits' },
+          { name: 'NC Center for Nonprofits', desc: 'Statewide support and training' },
+          { name: 'Transylvania County Library', desc: 'Free access to Foundation Directory Online' }
+        ]
+      },
+      'forprofit-llc': {
+        title: 'LLC Formation in North Carolina',
+        timeline: '1-2 weeks',
+        cost: '$125 filing + $200/year',
+        steps: [
+          { title: 'Choose Your Business Name', desc: 'Must be unique in NC, check availability online', link: 'https://www.sosnc.gov/online_services/search/by_title/_llc' },
+          { title: 'Designate Registered Agent', desc: 'NC address for legal documents (can be yourself)' },
+          { title: 'File Articles of Organization', desc: 'Submit to NC Secretary of State ($125 online)', link: 'https://www.sosnc.gov/divisions/business_registration' },
+          { title: 'Create Operating Agreement', desc: 'Not required but HIGHLY recommended' },
+          { title: 'Get EIN from IRS', desc: 'Free, do this even as single-member LLC' },
+          { title: 'Register with NC DOR', desc: 'For state taxes and withholding' },
+          { title: 'Transylvania County Business License', desc: 'Required for most businesses' }
+        ],
+        resources: [
+          { name: 'Transylvania Economic Alliance', desc: 'Local business development support' },
+          { name: 'Small Business Center at Blue Ridge CC', desc: 'Free counseling and workshops' },
+          { name: 'Main Street Brevard', desc: 'Downtown business community' }
+        ]
+      },
+      'forprofit-sole': {
+        title: 'Sole Proprietorship in Transylvania County',
+        timeline: 'Same day to 1-2 days',
+        cost: '$26-$100',
+        steps: [
+          { title: 'Choose a Business Name', desc: 'Can operate under your own name or file a DBA' },
+          { title: 'Register Assumed Name (if using DBA)', desc: 'File with Transylvania County Register of Deeds ($26)' },
+          { title: 'Get EIN or Use SSN', desc: 'EIN recommended even if not required' },
+          { title: 'Transylvania County Business License', desc: 'Contact county for requirements' },
+          { title: 'Sales Tax Certificate', desc: 'If selling taxable goods, register with NC DOR' },
+          { title: 'Open Business Bank Account', desc: 'Keep personal and business finances separate' }
+        ],
+        resources: [
+          { name: 'First Bank Brevard', desc: 'Local bank with small business services' },
+          { name: 'Transylvania Farmers Market', desc: 'Venue for local food/craft sellers' },
+          { name: 'Heart of Brevard', desc: 'Local business community' }
+        ]
+      },
+      'coop-worker': {
+        title: 'Worker Cooperative in North Carolina',
+        timeline: '2-4 months',
+        cost: '$125 filing + legal fees',
+        steps: [
+          { title: 'Form Your Founding Team', desc: 'Gather 3+ committed worker-owners' },
+          { title: 'Define Your Cooperative Purpose', desc: 'Mission, values, and what you will do together' },
+          { title: 'Choose Legal Structure', desc: 'NC allows cooperatives as LLCs or corporations' },
+          { title: 'Draft Bylaws & Operating Agreement', desc: 'Define governance, profit-sharing, decision-making' },
+          { title: 'File with NC Secretary of State', desc: 'As LLC ($125) or Corporation ($125)' },
+          { title: 'Set Up Member Equity System', desc: 'How members buy in and build equity' },
+          { title: 'Create Patronage Allocation Plan', desc: 'How surplus is distributed to worker-owners' }
+        ],
+        resources: [
+          { name: 'Carolina Common Enterprise', desc: 'NC cooperative development center' },
+          { name: 'Democracy at Work Institute', desc: 'National worker coop support' },
+          { name: 'SAFE Transylvania County', desc: 'Local connections for cooperative development' }
+        ]
+      }
+    };
+
+    // State
+    let currentView = 'home';
+    let currentStep = 0;
+    let path = [];
+
+    // View switching
+    function showView(viewName) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+      document.getElementById(viewName + '-view').classList.add('active');
+      document.querySelector(`.nav-btn[data-view="${viewName}"]`)?.classList.add('active');
+
+      currentView = viewName;
+
+      if (viewName === 'pipeline') {
+        resetPipeline();
+      }
+    }
+
+    // Pipeline logic
+    function renderQuestion() {
+      let qData;
+      if (currentStep === 0) {
+        qData = decisionTree.start;
+      } else {
+        const lastAnswer = path[path.length - 1];
+        const baseCategory = lastAnswer.split('-')[0];
+        qData = decisionTree[baseCategory] || decisionTree[lastAnswer];
+      }
+
+      if (!qData) {
+        showResults();
+        return;
+      }
+
+      document.getElementById('question-title').textContent = qData.question;
+      document.getElementById('question-subtext').textContent = qData.subtext;
+
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+
+      qData.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.innerHTML = `<div class="label">${opt.label}</div><div class="desc">${opt.desc}</div>`;
+        btn.onclick = () => selectOption(opt.id);
+        optionsContainer.appendChild(btn);
+      });
+
+      // Update progress
+      for (let i = 0; i <= 2; i++) {
+        document.getElementById('prog-' + i).classList.toggle('active', i <= currentStep);
+      }
+
+      // Show/hide back button
+      document.getElementById('back-btn').classList.toggle('hidden', currentStep === 0);
+    }
+
+    function selectOption(optionId) {
+      path.push(optionId);
+
+      // Check if there's a next step
+      const baseCategory = optionId.split('-')[0];
+      if (decisionTree[baseCategory] && currentStep === 0) {
+        currentStep++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function goBack() {
+      if (currentStep > 0) {
+        path.pop();
+        currentStep--;
+        renderQuestion();
+      }
+    }
+
+    function resetPipeline() {
+      currentStep = 0;
+      path = [];
+      renderQuestion();
+      document.getElementById('pipeline-view').classList.add('active');
+      document.getElementById('results-view').classList.remove('active');
+    }
+
+    function showResults() {
+      const lastAnswer = path[path.length - 1];
+      const content = localGuidance[lastAnswer];
+
+      if (!content) {
+        // Show generic message
+        document.getElementById('results-title').textContent = "We're Still Growing This Section";
+        document.getElementById('results-timeline').textContent = '⏱️ Coming soon';
+        document.getElementById('results-cost').textContent = '💵 TBD';
+        document.getElementById('steps-container').innerHTML = '<p>Detailed guidance for your specific path is coming soon.</p>';
+        document.getElementById('resources-container').innerHTML = '<p>Check out our Community Resources in the meantime.</p>';
+      } else {
+        document.getElementById('results-title').textContent = content.title;
+        document.getElementById('results-timeline').textContent = '⏱️ ' + content.timeline;
+        document.getElementById('results-cost').textContent = '💵 ' + content.cost;
+
+        // Render steps
+        let stepsHTML = '';
+        content.steps.forEach((step, i) => {
+          stepsHTML += `
+            <div class="step-item">
+              <div class="step-number">${i + 1}</div>
+              <div>
+                <h4>${step.title}</h4>
+                <p>${step.desc}</p>
+                ${step.link ? `<a href="${step.link}" target="_blank">Visit Resource →</a>` : ''}
+              </div>
+            </div>
+          `;
+        });
+        document.getElementById('steps-container').innerHTML = stepsHTML;
+
+        // Render resources
+        let resourcesHTML = '';
+        content.resources.forEach(res => {
+          resourcesHTML += `
+            <div class="resource-item">
+              <strong>${res.name}</strong>
+              <p>${res.desc}</p>
+            </div>
+          `;
+        });
+        document.getElementById('resources-container').innerHTML = resourcesHTML;
+      }
+
+      document.getElementById('pipeline-view').classList.remove('active');
+      document.getElementById('results-view').classList.add('active');
+      showView('results');
+    }
+
+    // Initialize
+    renderQuestion();
+  </script>
+
+</body>
+</html>

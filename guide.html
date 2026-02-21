@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Broccoli Sprouts | Business Formation Guide</title>
+  <style>
+    :root {
+      --sprout-green: #4a7c59;
+      --dark-green: #2d4a35;
+      --cream: #f5f0e6;
+      --warm-brown: #8b6914;
+      --terracotta: #c9693c;
+      --charcoal: #2d2d2d;
+      --mustard: #d4a533;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--cream); color: var(--charcoal); line-height: 1.6; }
+
+    .header { background: var(--dark-green); color: var(--cream); padding: 1.5rem 2rem; border-bottom: 3px solid var(--mustard); display: flex; justify-content: space-between; align-items: center; }
+    .header-brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--cream); }
+    .header-brand span { font-size: 2rem; }
+    .header h1 { font-size: 1.5rem; font-family: Georgia, serif; }
+    .header p { font-size: 0.7rem; opacity: 0.8; font-style: italic; }
+    .header nav a { color: var(--cream); text-decoration: none; margin-left: 1.5rem; font-family: Georgia, serif; }
+    .header nav a:hover { color: var(--mustard); }
+
+    .hero { background: linear-gradient(135deg, var(--sprout-green) 0%, var(--dark-green) 100%); color: var(--cream); padding: 3rem 2rem; text-align: center; }
+    .hero h2 { font-family: Georgia, serif; font-size: 2rem; margin-bottom: 0.5rem; }
+    .hero p { max-width: 600px; margin: 0 auto; opacity: 0.9; }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+
+    .pathways { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+    .pathway-card { background: white; padding: 1.5rem; border-left: 4px solid var(--sprout-green); }
+    .pathway-card:nth-child(2) { border-color: var(--mustard); }
+    .pathway-card:nth-child(3) { border-color: var(--terracotta); }
+    .pathway-card h3 { font-family: Georgia, serif; color: var(--dark-green); margin-bottom: 0.5rem; }
+
+    .toc { background: white; padding: 2rem; margin: 2rem 0; }
+    .toc h3 { font-family: Georgia, serif; color: var(--dark-green); margin-bottom: 1rem; border-bottom: 2px solid var(--mustard); padding-bottom: 0.5rem; }
+    .toc ul { list-style: none; columns: 2; column-gap: 2rem; }
+    .toc li { margin-bottom: 0.5rem; }
+    .toc a { color: var(--sprout-green); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+
+    .section { background: white; padding: 2rem; margin: 2rem 0; }
+    .section h2 { font-family: Georgia, serif; color: var(--dark-green); font-size: 1.5rem; margin-bottom: 1.5rem; border-bottom: 3px solid var(--sprout-green); padding-bottom: 0.5rem; }
+    .section h3 { font-family: Georgia, serif; color: var(--dark-green); margin: 1.5rem 0 0.75rem; }
+
+    .structure { border: 1px solid #ddd; padding: 1.5rem; margin: 1.5rem 0; border-left: 4px solid var(--sprout-green); }
+    .structure h4 { font-family: Georgia, serif; color: var(--dark-green); font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .structure .meta { display: flex; gap: 1.5rem; font-size: 0.85rem; color: var(--warm-brown); margin-bottom: 1rem; flex-wrap: wrap; }
+    .structure p { margin-bottom: 0.75rem; }
+    .structure strong { color: var(--dark-green); }
+    .structure ul { margin: 0.5rem 0 0.5rem 1.5rem; }
+    .structure li { margin-bottom: 0.25rem; }
+    .structure a { color: var(--sprout-green); }
+
+    .pros-cons { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    .pros, .cons { padding: 1rem; font-size: 0.9rem; }
+    .pros { background: #e8f5e9; }
+    .cons { background: #ffebee; }
+    .pros h5, .cons h5 { margin-bottom: 0.5rem; font-size: 0.85rem; }
+
+    .ccc-section { background: var(--terracotta); color: white; padding: 2rem; margin: 2rem 0; }
+    .ccc-section h2 { color: white; border-color: white; }
+    .ccc-section a { color: var(--cream); }
+
+    .decision-tree { background: white; padding: 2rem; margin: 2rem 0; }
+    .decision-tree h3 { font-family: Georgia, serif; color: var(--dark-green); margin-bottom: 1rem; }
+    .decision-tree .question { font-weight: bold; color: var(--dark-green); margin: 1.5rem 0 0.5rem; }
+    .decision-tree .options { margin-left: 1.5rem; }
+    .decision-tree .option { margin: 0.25rem 0; }
+
+    .footer { background: var(--charcoal); color: var(--cream); padding: 2rem; text-align: center; margin-top: 2rem; }
+    .footer span { font-size: 1.5rem; }
+    .footer p { font-family: Georgia, serif; }
+    .footer .small { font-size: 0.8rem; opacity: 0.7; }
+
+    @media (max-width: 600px) {
+      .toc ul { columns: 1; }
+      .pros-cons { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="header-brand">
+      <span>🥦</span>
+      <div>
+        <h1>Broccoli Sprouts</h1>
+        <p>Brevard's Guide to Growing Your Own Business</p>
+      </div>
+    </a>
+    <nav>
+      <a href="index.html">Pipeline</a>
+      <a href="guide.html">Guide</a>
+      <a href="application.html">Partner</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h2>Business Formation Guide</h2>
+    <p>A comprehensive guide to starting, joining, or partnering with the local cooperative economy in Brevard, NC and Transylvania County</p>
+  </div>
+
+  <div class="container">
+
+    <!-- Three Pathways -->
+    <div class="pathways">
+      <div class="pathway-card">
+        <h3>🌱 Pathway 1: Start Something New</h3>
+        <p>For aspiring entrepreneurs ready to launch a business. Use the decision tree to find your structure, then follow NC-specific steps.</p>
+      </div>
+      <div class="pathway-card">
+        <h3>🤝 Pathway 2: Join the Mission</h3>
+        <p>For community members who want to participate without starting a business. Volunteer, become a cooperative member, or shop with purpose.</p>
+      </div>
+      <div class="pathway-card">
+        <h3>🏪 Pathway 3: Cross County Collections</h3>
+        <p>For established local businesses ready to partner with SAFE. Host curated merchandise displays and join the community network.</p>
+      </div>
+    </div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+      <h3>Business Structures Covered</h3>
+      <ul>
+        <li><a href="#sole-prop">Sole Proprietorship</a></li>
+        <li><a href="#partnership">General Partnership</a></li>
+        <li><a href="#lp">Limited Partnership (LP)</a></li>
+        <li><a href="#llp">Limited Liability Partnership (LLP)</a></li>
+        <li><a href="#llc">LLC</a></li>
+        <li><a href="#pllc">Professional LLC (PLLC)</a></li>
+        <li><a href="#c-corp">C Corporation</a></li>
+        <li><a href="#s-corp">S Corporation</a></li>
+        <li><a href="#benefit-corp">Benefit Corporation</a></li>
+        <li><a href="#l3c">L3C</a></li>
+        <li><a href="#b-corp">B Corp Certification</a></li>
+        <li><a href="#501c3">501(c)(3) Nonprofit</a></li>
+        <li><a href="#501c4">501(c)(4) Social Welfare</a></li>
+        <li><a href="#501c6">501(c)(6) Business League</a></li>
+        <li><a href="#fiscal">Fiscal Sponsorship</a></li>
+        <li><a href="#worker-coop">Worker Cooperative</a></li>
+        <li><a href="#consumer-coop">Consumer Cooperative</a></li>
+        <li><a href="#producer-coop">Producer Cooperative</a></li>
+        <li><a href="#multi-coop">Multi-Stakeholder Cooperative</a></li>
+        <li><a href="#esop">ESOP</a></li>
+        <li><a href="#dba">DBA/Assumed Name</a></li>
+      </ul>
+    </div>
+
+    <!-- For-Profit Structures -->
+    <div class="section">
+      <h2>For-Profit Structures</h2>
+
+      <div class="structure" id="sole-prop">
+        <h4>Sole Proprietorship</h4>
+        <div class="meta">
+          <span>⏱️ Same day</span>
+          <span>💵 $26-$100</span>
+        </div>
+        <p><strong>What it is:</strong> The simplest business structure. You ARE the business, with no legal separation between you and the enterprise.</p>
+        <p><strong>Best for:</strong> Solo service providers, freelancers, craftspeople testing a business idea</p>
+        <p><strong>NC Requirements:</strong></p>
+        <ul>
+          <li>No state filing required to start</li>
+          <li>Register assumed name (DBA) with Transylvania County Register of Deeds if using a business name ($26)</li>
+          <li>Obtain EIN from IRS (free) or use your SSN</li>
+          <li>County business license as required</li>
+        </ul>
+        <div class="pros-cons">
+          <div class="pros"><h5>Pros</h5>Immediate start, minimal paperwork, complete control, pass-through taxation</div>
+          <div class="cons"><h5>Cons</h5>Unlimited personal liability, harder to raise capital</div>
+        </div>
+      </div>
+
+      <div class="structure" id="llc">
+        <h4>LLC (Limited Liability Company)</h4>
+        <div class="meta">
+          <span>⏱️ 1-2 weeks</span>
+          <span>💵 $125 filing + $200/year</span>
+        </div>
+        <p><strong>What it is:</strong> Hybrid structure combining liability protection of a corporation with tax flexibility of a partnership.</p>
+        <p><strong>Best for:</strong> Most small businesses, rental properties, side businesses, consulting</p>
+        <p><strong>NC Requirements:</strong></p>
+        <ul>
+          <li>File Articles of Organization with NC Secretary of State ($125 online)</li>
+          <li>Designate registered agent in NC</li>
+          <li>Create Operating Agreement (not filed, but essential)</li>
+          <li>Obtain EIN from IRS</li>
+          <li>File annual report ($200)</li>
+        </ul>
+        <div class="pros-cons">
+          <div class="pros"><h5>Pros</h5>Personal asset protection, flexible taxation, less formality than corporation</div>
+          <div class="cons"><h5>Cons</h5>Self-employment taxes on all profits, annual report fees</div>
+        </div>
+        <p><strong>Local Resources:</strong> <a href="https://www.sosnc.gov/divisions/business_registration" target="_blank">NC Secretary of State</a>, Small Business Center at Blue Ridge CC, Transylvania Economic Alliance</p>
+      </div>
+
+      <div class="structure" id="s-corp">
+        <h4>S Corporation</h4>
+        <div class="meta">
+          <span>⏱️ 2-4 weeks</span>
+          <span>💵 $125 filing + $25/year</span>
+        </div>
+        <p><strong>What it is:</strong> Corporation that elects special tax status. Profits pass through to shareholders, avoiding double taxation.</p>
+        <p><strong>Best for:</strong> Small businesses wanting corporate structure with pass-through taxation, businesses with significant profits</p>
+        <p><strong>NC Requirements:</strong></p>
+        <ul>
+          <li>Form as C Corporation first</li>
+          <li>File IRS Form 2553 within 75 days of formation</li>
+          <li>Meet eligibility: 100 or fewer shareholders, only US citizens/residents, one class of stock</li>
+        </ul>
+        <div class="pros-cons">
+          <div class="pros"><h5>Pros</h5>Avoids double taxation, liability protection, can reduce self-employment taxes</div>
+          <div class="cons"><h5>Cons</h5>Strict eligibility requirements, salary requirements for owner-employees</div>
+        </div>
+      </div>
+
+      <div class="structure" id="c-corp">
+        <h4>C Corporation</h4>
+        <div class="meta">
+          <span>⏱️ 2-4 weeks</span>
+          <span>💵 $125 filing + $25/year + legal fees</span>
+        </div>
+        <p><strong>What it is:</strong> Separate legal entity owned by shareholders, managed by directors and officers. The "traditional" corporation.</p>
+        <p><strong>Best for:</strong> Businesses planning to seek venture capital, go public, or have many shareholders</p>
+        <div class="pros-cons">
+          <div class="pros"><h5>Pros</h5>Strongest liability protection, can raise capital through stock sales, unlimited shareholders, perpetual existence</div>
+          <div class="cons"><h5>Cons</h5>Double taxation (corporate tax + dividend tax), extensive recordkeeping, most complex structure</div>
+        </div>
+      </div>
+
+      <div class="structure" id="partnership">
+        <h4>General Partnership</h4>
+        <div class="meta">
+          <span>⏱️ Same day</span>
+          <span>💵 $26-$100</span>
+        </div>
+        <p><strong>What it is:</strong> Two or more people sharing ownership, profits, and liability equally (unless otherwise agreed).</p>
+        <p><strong>Best for:</strong> Friends or colleagues starting a business together with shared investment</p>
+        <div class="pros-cons">
+          <div class="pros"><h5>Pros</h5>Easy to form, shared resources and skills, pass-through taxation</div>
+          <div class="cons"><h5>Cons</h5>Each partner liable for ALL partnership debts, partners liable for each other's actions</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Social Enterprise Structures -->
+    <div class="section">
+      <h2>Social Enterprise & Hybrid Structures</h2>
+
+      <div class="structure" id="benefit-corp">
+        <h4>Benefit Corporation (Public Benefit Corporation)</h4>
+        <div class="meta">
+          <span>⏱️ 2-4 weeks</span>
+          <span>💵 $125 + reporting costs</span>
+          <span>✅ Available in NC</span>
+        </div>
+        <p><strong>What it is:</strong> For-profit corporation legally required to consider impact on society and environment, not just shareholders. Directors protected when prioritizing mission over pure profit.</p>
+        <p><strong>Best for:</strong> Mission-driven businesses that want to attract impact investors, businesses prioritizing stakeholders over shareholders</p>
+        <div class="pros-cons">
+          <div class="pros"><h5>Pros</h5>Legal protection for mission-driven decisions, attracts impact investors, third-party certification available</div>
+          <div class="cons"><h5>Cons</h5>Still pays corporate taxes, annual benefit reporting required</div>
+        </div>
+      </div>
+
+      <div class="structure" id="l3c">
+        <h4>L3C (Low-Profit Limited Liability Company)</h4>
+        <div class="meta">
+          <span>⏱️ 1-2 weeks</span>
+          <span>💵 $125 filing</span>
+          <span>✅ Available in NC</span>
+        </div>
+        <p><strong>What it is:</strong> LLC variant designed for social enterprises. Bridges gap between nonprofits and for-profits. Primary purpose must be charitable/educational, with profit as secondary goal.</p>
+        <p><strong>Best for:</strong> Social enterprises seeking foundation funding (PRIs), mission-first businesses</p>
+        <div class="pros-cons">
+          <div class="pros"><h5>Pros</h5>Eligible for Program-Related Investments from foundations, signals social mission, LLC flexibility</div>
+          <div class="cons"><h5>Cons</h5>PRIs are difficult to obtain in practice, not tax-exempt</div>
+        </div>
+      </div>
+
+      <div class="structure" id="b-corp">
+        <h4>B Corp Certification (Not a Legal Structure)</h4>
+        <div class="meta">
+          <span>⏱️ Varies</span>
+          <span>💵 $1,000-$50,000/year based on revenue</span>
+        </div>
+        <p><strong>What it is:</strong> Third-party certification from B Lab verifying a company meets high standards of social and environmental performance. Any business type can apply.</p>
+        <p><strong>Best for:</strong> Any business wanting verified social impact credentials</p>
+        <p><strong>Note:</strong> A company can be BOTH a Benefit Corporation (legal structure) AND a Certified B Corp (certification).</p>
+      </div>
+    </div>
+
+    <!-- Nonprofit Structures -->
+    <div class="section">
+      <h2>Nonprofit Structures</h2>
+
+      <div class="structure" id="501c3">
+        <h4>501(c)(3) Charitable Nonprofit</h4>
+        <div class="meta">
+          <span>⏱️ 3-6 months for full status</span>
+          <span>💵 $335-$660 minimum filing fees</span>
+        </div>
+        <p><strong>What it is:</strong> Tax-exempt organization for charitable, religious, educational, scientific, or literary purposes. Most common nonprofit type.</p>
+        <p><strong>Best for:</strong> Charitable organizations, educational programs, religious organizations, social services</p>
+        <p><strong>NC Requirements:</strong></p>
+        <ul>
+          <li>File Articles of Incorporation with NC Secretary of State ($60)</li>
+          <li>Obtain EIN from IRS (free)</li>
+          <li>Draft bylaws</li>
+          <li>Form board of directors (NC requires minimum 3)</li>
+          <li>File IRS Form 1023 or 1023-EZ ($275-$600)</li>
+          <li>Apply for NC state tax exemption separately</li>
+        </ul>
+        <div class="pros-cons">
+          <div class="pros"><h5>Pros</h5>Tax-exempt status, donations are tax-deductible, eligible for grants, public trust</div>
+          <div class="cons"><h5>Cons</h5>No private benefit allowed, extensive IRS application, ongoing Form 990 compliance</div>
+        </div>
+        <p><strong>Local Resources:</strong> Blue Ridge Community Foundation, NC Center for Nonprofits, Transylvania County Library (Foundation Directory Online)</p>
+      </div>
+
+      <div class="structure" id="501c4">
+        <h4>501(c)(4) Social Welfare Organization</h4>
+        <div class="meta">
+          <span>⏱️ 2-4 months</span>
+          <span>💵 $600 IRS fee + state fees</span>
+        </div>
+        <p><strong>What it is:</strong> Tax-exempt organization primarily promoting social welfare and community benefit. Can engage in lobbying and limited political activity.</p>
+        <p><strong>Best for:</strong> Civic leagues, advocacy organizations, community improvement associations</p>
+        <div class="pros-cons">
+          <div class="pros"><h5>Pros</h5>Tax-exempt status, can lobby extensively, more flexibility than 501(c)(3)</div>
+          <div class="cons"><h5>Cons</h5>Donations NOT tax-deductible, less grant funding available</div>
+        </div>
+      </div>
+
+      <div class="structure" id="fiscal">
+        <h4>Fiscal Sponsorship</h4>
+        <div class="meta">
+          <span>⏱️ Immediate</span>
+          <span>💵 5-15% of donations (sponsor fee)</span>
+        </div>
+        <p><strong>What it is:</strong> Arrangement where an established 501(c)(3) nonprofit sponsors a project or emerging organization, allowing it to receive tax-deductible donations before obtaining its own status.</p>
+        <p><strong>Best for:</strong> New projects testing viability, temporary initiatives, groups not ready for full nonprofit formation</p>
+        <div class="pros-cons">
+          <div class="pros"><h5>Pros</h5>Immediate access to tax-deductible donations, lower startup costs, mentor organization support</div>
+          <div class="cons"><h5>Cons</h5>Fees to fiscal sponsor, less autonomy, must eventually "graduate" or dissolve</div>
+        </div>
+        <p><strong>Local Options:</strong> Blue Ridge Community Foundation (inquire about fiscal sponsorship)</p>
+      </div>
+    </div>
+
+    <!-- Cooperative Structures -->
+    <div class="section">
+      <h2>Cooperative Structures</h2>
+
+      <div class="structure" id="worker-coop">
+        <h4>Worker Cooperative</h4>
+        <div class="meta">
+          <span>⏱️ 2-4 months</span>
+          <span>💵 $125 filing + legal/consulting fees</span>
+        </div>
+        <p><strong>What it is:</strong> Business owned and democratically governed by its workers. Each worker-owner has one vote regardless of investment or tenure.</p>
+        <p><strong>Best for:</strong> Businesses where workers want shared ownership, democratic workplaces, succession planning</p>
+        <p><strong>NC Formation:</strong> Can form as LLC or Corporation with cooperative operating agreement</p>
+        <p><strong>Requirements:</strong></p>
+        <ul>
+          <li>3+ committed worker-owners</li>
+          <li>Operating agreement defining governance, profit-sharing, membership</li>
+          <li>Member equity buy-in structure</li>
+          <li>Patronage allocation plan</li>
+        </ul>
+        <div class="pros-cons">
+          <div class="pros"><h5>Pros</h5>Democratic governance, shared ownership builds commitment, single taxation, increased productivity</div>
+          <div class="cons"><h5>Cons</h5>Slower decision-making, complex governance, may be harder to raise external capital</div>
+        </div>
+        <p><strong>Local Resources:</strong> Carolina Common Enterprise (NC cooperative development), Democracy at Work Institute, SAFE Transylvania County</p>
+      </div>
+
+      <div class="structure" id="consumer-coop">
+        <h4>Consumer Cooperative</h4>
+        <p><strong>What it is:</strong> Business owned by its customers/members who use its services.</p>
+        <p><strong>Best for:</strong> Food co-ops, credit unions, housing co-ops, utility co-ops, childcare co-ops</p>
+        <p><strong>Examples:</strong> REI, credit unions, food co-ops</p>
+      </div>
+
+      <div class="structure" id="producer-coop">
+        <h4>Producer Cooperative</h4>
+        <p><strong>What it is:</strong> Business owned by independent producers who pool resources for processing, marketing, or distribution.</p>
+        <p><strong>Best for:</strong> Farmers, artisans, craftspeople, freelancers pooling resources</p>
+        <p><strong>Examples:</strong> Ocean Spray (cranberry growers), Blue Diamond (almond growers), artist collectives</p>
+        <p><strong>Relevance to Broccoli Sprouts:</strong> The "cooperative fashion collective" and "maker spaces" in the vision could function as producer cooperatives, with independent artisans pooling resources for shared workspace, marketing, and sales.</p>
+      </div>
+
+      <div class="structure" id="multi-coop">
+        <h4>Multi-Stakeholder Cooperative</h4>
+        <p><strong>What it is:</strong> Cooperative with multiple membership classes (workers, consumers, community members, investors), each with representation in governance.</p>
+        <p><strong>Best for:</strong> Community-serving enterprises, social enterprises, organizations serving diverse stakeholders</p>
+        <p><strong>Relevance to Broccoli Sprouts:</strong> This model could integrate SAFE clients (worker-owners), community members (consumer-members), local businesses (partner-members), and supporters (investor-members) into one cooperative structure.</p>
+      </div>
+
+      <div class="structure" id="esop">
+        <h4>ESOP (Employee Stock Ownership Plan)</h4>
+        <div class="meta">
+          <span>⏱️ 6-12 months</span>
+          <span>💵 $50,000-$150,000 to establish</span>
+        </div>
+        <p><strong>What it is:</strong> Federally-regulated retirement plan that invests primarily in employer stock. Employees receive shares through a trust, building retirement wealth as the company grows.</p>
+        <p><strong>Best for:</strong> Established businesses with 20+ employees, business succession planning</p>
+        <p><strong>Key Difference from Worker Cooperative:</strong></p>
+        <ul>
+          <li>ESOP: Employees own shares through trust, limited voting rights, retirement-focused</li>
+          <li>Worker Coop: Employees own directly, one-person-one-vote, governance-focused</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Cross County Collections -->
+    <div class="ccc-section">
+      <h2>Pathway 3: Cross County Collections</h2>
+      <p style="margin-bottom: 1rem;">For existing business owners ready to partner with the cooperative economy.</p>
+      <p><strong>What it is:</strong> Cross County Collections expands SAFE's retail presence through strategic partnerships with small businesses throughout Transylvania County. Rather than limiting merchandise to two brick-and-mortar locations, this initiative places curated SAFE displays in complementary retail environments.</p>
+      <p style="margin: 1rem 0;"><strong>The Threefold Purpose:</strong></p>
+      <ol style="margin-left: 1.5rem;">
+        <li>Increase revenue for survivor services</li>
+        <li>Build social currency through visible community partnerships</li>
+        <li>Position SAFE as a cooperative community economic driver</li>
+      </ol>
+      <p style="margin-top: 1.5rem;"><a href="application.html">Apply to become a Cross County Collections partner →</a></p>
+    </div>
+
+    <!-- Decision Tree Summary -->
+    <div class="decision-tree">
+      <h3>Quick Decision Tree</h3>
+
+      <p class="question">What's your primary purpose?</p>
+      <div class="options">
+        <p class="option"><strong>Generate profit for owners</strong> → LLC or Corporation</p>
+        <p class="option"><strong>Serve a charitable mission (no private benefit)</strong> → 501(c)(3) Nonprofit</p>
+        <p class="option"><strong>Combine mission AND profit</strong> → Benefit Corporation or L3C</p>
+        <p class="option"><strong>Collective ownership with democratic governance</strong> → Worker Cooperative</p>
+      </div>
+
+      <p class="question">How many owners?</p>
+      <div class="options">
+        <p class="option"><strong>Just me</strong> → Sole Proprietorship or Single-Member LLC</p>
+        <p class="option"><strong>2+ people sharing equally</strong> → Partnership or Multi-Member LLC</p>
+        <p class="option"><strong>Seeking investors/shareholders</strong> → Corporation (C or S Corp)</p>
+      </div>
+
+      <p class="question">Do you need liability protection?</p>
+      <div class="options">
+        <p class="option"><strong>Yes, definitely</strong> → LLC or Corporation</p>
+        <p class="option"><strong>No, keeping it simple</strong> → Sole Proprietorship or Partnership</p>
+      </div>
+    </div>
+
+    <!-- Resources -->
+    <div class="section">
+      <h2>Key Resources</h2>
+      <ul>
+        <li><a href="https://www.sosnc.gov/divisions/business_registration" target="_blank">NC Secretary of State - Business Registration</a></li>
+        <li><a href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online" target="_blank">IRS - Apply for EIN</a></li>
+        <li><a href="https://www.transylvaniacounty.org/departments/register-of-deeds" target="_blank">Transylvania County Register of Deeds</a></li>
+        <li>Small Business Center at Blue Ridge Community College (free counseling)</li>
+        <li>Transylvania Economic Alliance</li>
+        <li>Carolina Common Enterprise (cooperative development)</li>
+        <li>NC Center for Nonprofits</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <span>🥦</span>
+    <p>Broccoli Sprouts</p>
+    <p class="small">Brevard, NC • Transylvania County • Growing Local Business</p>
+  </footer>
+
+</body>
+</html>

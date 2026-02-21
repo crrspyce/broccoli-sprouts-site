@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Business Startup Pipeline - Find the right business structure for your venture in Transylvania County, NC through guided questions.">
+  <title>Business Pipeline | Broccoli Sprouts</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .quiz-container { background: var(--cream); min-height: calc(100vh - 200px); padding: 2rem; }
+    .quiz-card { background: white; border: 2px solid var(--sprout-green); padding: 2.5rem; margin-bottom: 1.5rem; max-width: 750px; margin-left: auto; margin-right: auto; }
+    .quiz-question { font-family: Georgia, serif; color: var(--dark-green); font-size: 1.5rem; margin-bottom: 0.5rem; line-height: 1.3; }
+    .quiz-context { color: var(--charcoal); opacity: 0.7; font-style: italic; margin-bottom: 2rem; font-size: 0.95rem; }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.75rem; }
+    .quiz-option { background: var(--cream); border: 1px solid var(--sprout-green); padding: 1.25rem; text-align: left; cursor: pointer; border-radius: 3px; transition: all 0.2s; }
+    .quiz-option:hover { background: var(--sprout-green); color: var(--cream); }
+    .quiz-option .option-label { font-family: Georgia, serif; font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .quiz-option .option-desc { font-size: 0.85rem; opacity: 0.75; }
+    .quiz-progress { display: flex; gap: 0.4rem; justify-content: center; margin-bottom: 2rem; }
+    .quiz-progress-dot { width: 12px; height: 12px; border-radius: 50%; background: #ddd; }
+    .quiz-progress-dot.active { background: var(--sprout-green); }
+    .quiz-progress-dot.completed { background: var(--mustard); }
+    .quiz-section-label { text-align: center; font-size: 0.75rem; color: var(--warm-brown); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <a href="index.html" class="header-brand">
+      <span class="header-logo">🥦</span>
+      <div>
+        <div class="header-title">Broccoli Sprouts</div>
+        <div class="header-tagline">Brevard's Guide to Growing Your Own Business</div>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="pipeline.html" class="nav-link active">Pipeline</a>
+      <a href="guide.html" class="nav-link">Guide</a>
+      <a href="application.html" class="nav-link">Partner</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Quiz Container -->
+    <div id="quiz-container" class="quiz-container">
+      <div class="container container-narrow">
+        <div id="section-label" class="quiz-section-label">Getting Started</div>
+        <div class="quiz-progress" id="progress"></div>
+        <div class="quiz-card">
+          <h2 id="question" class="quiz-question"></h2>
+          <p id="context" class="quiz-context"></p>
+          <div id="options" class="quiz-options"></div>
+        </div>
+        <button id="back-btn" class="btn btn-outline hidden" onclick="goBack()">← Go back</button>
+      </div>
+    </div>
+
+    <!-- Results Container -->
+    <div id="results-container" class="hidden" style="background: var(--cream); min-height: calc(100vh - 200px); padding: 2rem;">
+      <div class="container container-narrow">
+        <div id="results-header" style="background: var(--dark-green); color: var(--cream); padding: 2rem; margin-bottom: 2rem; text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: 1rem;" id="results-icon">🌱</div>
+          <h2 id="results-title" style="font-family: Georgia, serif; font-size: 1.8rem; margin-bottom: 0.5rem;"></h2>
+          <p id="results-tagline" style="opacity: 0.9;"></p>
+          <div style="display: flex; gap: 2rem; justify-content: center; margin-top: 1.5rem; font-size: 0.9rem;">
+            <span id="results-timeline">⏱️ --</span>
+            <span id="results-cost">💵 --</span>
+          </div>
+        </div>
+
+        <div id="why-section" style="background: #e8f5e9; border-left: 4px solid var(--sprout-green); padding: 1.5rem; margin-bottom: 2rem;">
+          <h3 style="font-family: Georgia, serif; color: var(--dark-green); margin-bottom: 0.75rem;">Why This Fits You</h3>
+          <p id="why-text" style="margin: 0;"></p>
+        </div>
+
+        <div style="background: white; border: 1px solid var(--sprout-green); padding: 2rem; margin-bottom: 2rem;">
+          <h3 style="font-family: Georgia, serif; color: var(--dark-green); margin-bottom: 1.5rem; border-bottom: 2px solid var(--mustard); padding-bottom: 0.5rem;">Step-by-Step Process</h3>
+          <div id="steps-container" class="step-list"></div>
+        </div>
+
+        <div style="background: white; border: 1px solid var(--terracotta); padding: 2rem; margin-bottom: 2rem;">
+          <h3 style="font-family: Georgia, serif; color: var(--dark-green); margin-bottom: 1rem; border-bottom: 2px solid var(--terracotta); padding-bottom: 0.5rem;">Local Resources</h3>
+          <div id="resources-container"></div>
+        </div>
+
+        <div id="alternatives-section" style="background: var(--cream); border: 1px solid #ddd; padding: 1.5rem; margin-bottom: 2rem;">
+          <h4 style="font-family: Georgia, serif; color: var(--dark-green); margin-bottom: 0.75rem;">Also Consider</h4>
+          <p id="alternatives-text" style="font-size: 0.95rem; margin: 0;"></p>
+        </div>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <button class="btn btn-outline" onclick="resetQuiz()">Start Over</button>
+          <a href="guide.html" class="btn btn-secondary">View Full Guide</a>
+          <a href="application.html" class="btn btn-primary">Partner with SAFE</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-logo">🥦</div>
+    <div class="footer-title">Broccoli Sprouts</div>
+    <div class="footer-subtitle">Brevard, NC • Transylvania County • Growing Local Business</div>
+  </footer>
+
+  <script>
+    // Enhanced decision tree with qualitative questions
+    const questions = [
+      // Q1: Primary motivation
+      {
+        id: 'motivation',
+        section: 'Your Vision',
+        question: "What's driving you to start this venture?",
+        context: "Understanding your core motivation helps us find a structure that supports your goals.",
+        options: [
+          { value: 'income', label: '💰 Financial independence', desc: 'I want to earn a living doing something I control' },
+          { value: 'mission', label: '🌍 Serving a cause', desc: 'I want to address a community need or social issue' },
+          { value: 'community', label: '🤝 Building something together', desc: 'I want to create shared ownership and collective success' },
+          { value: 'passion', label: '✨ Following a passion', desc: 'I want to turn something I love into a livelihood' }
+        ]
+      },
+      // Q2: Risk tolerance
+      {
+        id: 'risk',
+        section: 'Your Comfort Zone',
+        question: "How do you feel about personal financial risk?",
+        context: "Different structures offer different levels of personal liability protection.",
+        options: [
+          { value: 'minimal', label: '🛡️ Protect my personal assets', desc: "I want a clear wall between business and personal finances" },
+          { value: 'moderate', label: '⚖️ Some risk is acceptable', desc: "I\'m okay with moderate exposure if it means simpler setup" },
+          { value: 'comfortable', label: '🎯 I\'m comfortable with risk', desc: "I\'m starting small and willing to personally back this venture" }
+        ]
+      },
+      // Q3: Decision-making style
+      {
+        id: 'decisions',
+        section: 'How You Work',
+        question: "How do you prefer to make important decisions?",
+        context: "This helps us understand whether you\'d thrive in a shared-ownership model.",
+        options: [
+          { value: 'solo', label: '👤 I decide', desc: "I want full control and quick decision-making" },
+          { value: 'partner', label: '👥 With a partner or two', desc: "I want to share decisions with trusted people" },
+          { value: 'democratic', label: '🗳️ Democratic process', desc: "I believe everyone affected should have a voice" },
+          { value: 'flexible', label: '🔄 Depends on the situation', desc: "I\'m open to different approaches" }
+        ]
+      },
+      // Q4: Profit orientation
+      {
+        id: 'profit',
+        section: 'Money & Mission',
+        question: "How important is profit compared to your mission?",
+        context: "North Carolina offers special structures for mission-driven businesses.",
+        options: [
+          { value: 'primary', label: '📈 Profit is the primary goal', desc: "I\'m building a sustainable, profitable business" },
+          { value: 'balanced', label: '⚖️ Both matter equally', desc: "I want to make money AND create positive impact" },
+          { value: 'secondary', label: '🌱 Mission first, profit supports it', desc: "Profit enables the mission but isn\'t the point" },
+          { value: 'none', label: '🎁 No private profit', desc: "All surplus should serve the mission, not individuals" }
+        ]
+      },
+      // Q5: Funding needs
+      {
+        id: 'funding',
+        section: 'Getting Started',
+        question: "How do you plan to fund this venture?",
+        context: "Your funding approach affects which structures are available to you.",
+        options: [
+          { value: 'bootstrap', label: '💪 My own savings/sweat equity', desc: "I\'ll start small and grow organically" },
+          { value: 'loans', label: '🏦 Business loans', desc: "I\'ll borrow from banks or credit unions" },
+          { value: 'investors', label: '👔 Outside investors', desc: "I want to raise money from investors" },
+          { value: 'grants', label: '📋 Grants and donations', desc: "I\'ll seek foundation grants or public donations" },
+          { value: 'members', label: '👥 Member contributions', desc: "Members or co-owners will buy in together" }
+        ]
+      },
+      // Q6: Growth ambitions
+      {
+        id: 'growth',
+        section: 'The Future',
+        question: "What does success look like in 5 years?",
+        context: "Your growth vision affects which structure will serve you best long-term.",
+        options: [
+          { value: 'lifestyle', label: '🏡 Comfortable living', desc: "A sustainable income doing work I enjoy" },
+          { value: 'local', label: '🏘️ Local presence', desc: "A recognized business serving my community" },
+          { value: 'scale', label: '🚀 Significant growth', desc: "Multiple locations, employees, or major expansion" },
+          { value: 'impact', label: '🌍 Measurable impact', desc: "Tangible change in people's lives or the community" }
+        ]
+      },
+      // Q7: Team structure
+      {
+        id: 'team',
+        section: 'Your Team',
+        question: "Who will be involved in owning and running this?",
+        context: "The number of people and their roles influence the best structure.",
+        options: [
+          { value: 'solo', label: '🙋 Just me', desc: "I\'m doing this on my own (for now)" },
+          { value: 'cofounders', label: '👥 Me and 1-2 partners', desc: "A small founding team with clear roles" },
+          { value: 'workers', label: '👷 Workers as owners', desc: "Employees should share in ownership" },
+          { value: 'community', label: '🏘️ Community stakeholders', desc: "Multiple groups (workers, customers, community) should have a voice" }
+        ]
+      },
+      // Q8: Tax preferences
+      {
+        id: 'taxes',
+        section: 'Practical Matters',
+        question: "How important is tax optimization?",
+        context: "Different structures have different tax implications.",
+        options: [
+          { value: 'simple', label: '📝 Keep it simple', desc: "I want straightforward taxes, even if I pay more" },
+          { value: 'passthrough', label: '➡️ Pass-through preferred', desc: "I\'d rather report business income on my personal return" },
+          { value: 'optimize', label: '📊 Worth the complexity', desc: "I\'m willing to deal with complexity for tax benefits" },
+          { value: 'exempt', label: '🎁 Tax-exempt if possible', desc: "The mission qualifies for tax-exempt status" }
+        ]
+      }
+    ];
+
+    // Comprehensive results mapping
+    const results = {
+      'sole-proprietorship': {
+        icon: '🏪',
+        title: 'Sole Proprietorship',
+        tagline: 'The simplest path to business ownership',
+        timeline: 'Same day',
+        cost: '$26-$100',
+        why: "Based on your answers, you value simplicity, want full control, and are comfortable with personal risk. A sole proprietorship lets you start immediately with minimal paperwork. You can always convert to an LLC later if your needs change.",
+        steps: [
+          { title: 'Choose a Business Name', desc: 'Can operate under your own name or file a DBA' },
+          { title: 'Register Assumed Name (if using DBA)', desc: 'File with Transylvania County Register of Deeds ($26)', link: 'https://www.transylvaniacounty.org/departments/register-of-deeds' },
+          { title: 'Get EIN or Use SSN', desc: 'EIN recommended even if not required', link: 'https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online' },
+          { title: 'County Business License', desc: 'Contact Transylvania County for requirements' },
+          { title: 'Sales Tax Certificate', desc: 'If selling taxable goods, register with NC DOR' },
+          { title: 'Open Business Bank Account', desc: 'Keep personal and business finances separate' }
+        ],
+        resources: [
+          { name: 'First Bank Brevard', desc: 'Local bank with small business services' },
+          { name: 'Transylvania Farmers Market', desc: 'Venue for local food/craft sellers' },
+          { name: 'Heart of Brevard', desc: 'Local business community' }
+        ],
+        alternatives: "If you grow and want liability protection, consider converting to an LLC ($125). If you take on partners, look into a General Partnership."
+      },
+      'llc': {
+        icon: '🛡️',
+        title: 'Limited Liability Company (LLC)',
+        tagline: 'Flexibility with personal asset protection',
+        timeline: '1-2 weeks',
+        cost: '$125 filing + $200/year',
+        why: "You want the flexibility of a small business with protection for your personal assets. An LLC is the most popular choice for good reason—it balances simplicity with security, and NC\'s requirements are straightforward.",
+        steps: [
+          { title: 'Choose Your Business Name', desc: 'Must be unique in NC, check availability online', link: 'https://www.sosnc.gov/online_services/search/by_title/_llc' },
+          { title: 'Designate Registered Agent', desc: 'NC address for legal documents (can be yourself)' },
+          { title: 'File Articles of Organization', desc: 'Submit to NC Secretary of State ($125 online)', link: 'https://www.sosnc.gov/divisions/business_registration' },
+          { title: 'Create Operating Agreement', desc: 'Not required but HIGHLY recommended' },
+          { title: 'Get EIN from IRS', desc: 'Free, do this even as single-member LLC' },
+          { title: 'Register with NC DOR', desc: 'For state taxes and withholding' },
+          { title: 'County Business License', desc: 'Required for most businesses in Transylvania County' }
+        ],
+        resources: [
+          { name: 'Transylvania Economic Alliance', desc: 'Local business development support' },
+          { name: 'Small Business Center at Blue Ridge CC', desc: 'Free counseling and workshops' },
+          { name: 'Main Street Brevard', desc: 'Downtown business community' }
+        ],
+        alternatives: "If you grow significantly and want to optimize taxes, consider electing S-Corp status. If mission becomes central, look into converting to an L3C or Benefit Corporation."
+      },
+      '501c3': {
+        icon: '🎁',
+        title: '501(c)(3) Charitable Nonprofit',
+        tagline: 'Tax-exempt organization for charitable purposes',
+        timeline: '3-6 months',
+        cost: '$335-$660 minimum',
+        why: "Your mission-first orientation and desire for grant funding align perfectly with nonprofit status. A 501(c)(3) lets you receive tax-deductible donations and apply for foundation grants, making it ideal for charitable, educational, or community service work.",
+        steps: [
+          { title: 'Articles of Incorporation', desc: 'File with NC Secretary of State ($60)', link: 'https://www.sosnc.gov/divisions/business_registration' },
+          { title: 'Obtain EIN', desc: 'Free from IRS, needed for bank accounts', link: 'https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online' },
+          { title: 'Draft Bylaws', desc: 'Internal rules for governance and operations' },
+          { title: 'Form Board of Directors', desc: 'NC requires at least 3 board members' },
+          { title: 'File Form 1023 or 1023-EZ', desc: 'Apply for federal tax-exempt status ($275-$600)' },
+          { title: 'NC Tax Exemption', desc: 'Apply for state sales tax exemption separately' }
+        ],
+        resources: [
+          { name: 'Blue Ridge Community Foundation', desc: 'Local foundation supporting nonprofits' },
+          { name: 'NC Center for Nonprofits', desc: 'Statewide support and training' },
+          { name: 'Transylvania County Library', desc: 'Free access to Foundation Directory Online' }
+        ],
+        alternatives: "If you're not ready for full nonprofit formation, consider fiscal sponsorship to test your concept first. If you want some profit potential, look into L3C or Benefit Corporation."
+      },
+      'worker-coop': {
+        icon: '🤝',
+        title: 'Worker Cooperative',
+        tagline: 'Democratic ownership by those who do the work',
+        timeline: '2-4 months',
+        cost: '$125 filing + legal fees',
+        why: "You value democratic decision-making and believe workers should share in ownership. Worker cooperatives have proven track records of higher productivity, employee retention, and community resilience. NC allows cooperatives to form as LLCs or corporations.",
+        steps: [
+          { title: 'Form Your Founding Team', desc: 'Gather 3+ committed worker-owners' },
+          { title: 'Define Your Cooperative Purpose', desc: 'Mission, values, and what you will do together' },
+          { title: 'Choose Legal Structure', desc: 'NC allows cooperatives as LLCs or corporations' },
+          { title: 'Draft Bylaws & Operating Agreement', desc: 'Define governance, profit-sharing, decision-making' },
+          { title: 'File with NC Secretary of State', desc: 'As LLC ($125) or Corporation ($125)' },
+          { title: 'Set Up Member Equity System', desc: 'How members buy in and build equity' },
+          { title: 'Create Patronage Allocation Plan', desc: 'How surplus is distributed to worker-owners' }
+        ],
+        resources: [
+          { name: 'Carolina Common Enterprise', desc: 'NC cooperative development center' },
+          { name: 'Democracy at Work Institute', desc: 'National worker coop support' },
+          { name: 'SAFE Transylvania County', desc: 'Local connections for cooperative development' }
+        ],
+        alternatives: "If you have multiple stakeholder groups (workers, customers, community), consider a Multi-Stakeholder Cooperative. For a retiring business owner, ESOP might be appropriate for succession."
+      },
+      'benefit-corp': {
+        icon: '⚖️',
+        title: 'Benefit Corporation',
+        tagline: 'For-profit with legally protected mission',
+        timeline: '2-4 weeks',
+        cost: '$125 + reporting',
+        why: "You want to build a profitable business AND make a positive impact, and you want legal protection for that dual focus. A Benefit Corporation lets directors consider stakeholders beyond just shareholders—employees, community, environment—without fear of lawsuits.",
+        steps: [
+          { title: 'Draft Articles of Incorporation', desc: 'Include benefit corporation designation and purpose' },
+          { title: 'File with NC Secretary of State', desc: '$125 filing fee', link: 'https://www.sosnc.gov/divisions/business_registration' },
+          { title: 'Create Bylaws', desc: 'Include benefit purpose and stakeholder considerations' },
+          { title: 'Hold Organizational Meeting', desc: 'Elect directors, adopt bylaws' },
+          { title: 'Obtain EIN', desc: 'From IRS for tax purposes' },
+          { title: 'Prepare for Annual Benefit Report', desc: 'Document how you pursued your benefit purpose' }
+        ],
+        resources: [
+          { name: 'B Lab', desc: 'Resources for benefit corporations and B Corp certification' },
+          { name: 'NC Secretary of State', desc: 'State filing requirements' },
+          { name: 'Transylvania Economic Alliance', desc: 'Local business development support' }
+        ],
+        alternatives: "Consider adding B Corp Certification for third-party verification. If your mission is truly primary, an L3C might be more appropriate for foundation funding."
+      },
+      'l3c': {
+        icon: '🌱',
+        title: 'L3C (Low-Profit LLC)',
+        tagline: 'Mission-first structure for social enterprises',
+        timeline: '1-2 weeks',
+        cost: '$125 filing',
+        why: "You want to pursue a charitable or educational mission with profit as a secondary goal. The L3C is specifically designed to bridge the gap between nonprofits and for-profits, making you eligible for Program-Related Investments from foundations.",
+        steps: [
+          { title: 'Verify L3C Fit', desc: 'Must primarily further charitable/educational purposes' },
+          { title: 'File Articles of Organization', desc: 'Designate L3C status with NC Secretary of State ($125)', link: 'https://www.sosnc.gov/divisions/business_registration' },
+          { title: 'Create Operating Agreement', desc: 'Document charitable purpose and profit limitations' },
+          { title: 'Obtain EIN', desc: 'From IRS for tax purposes' },
+          { title: 'Identify Foundation Funders', desc: 'Research foundations offering Program-Related Investments' }
+        ],
+        resources: [
+          { name: 'NC Secretary of State', desc: 'L3C filing information' },
+          { name: 'Blue Ridge Community Foundation', desc: 'Local foundation connections' },
+          { name: 'interSector Partners', desc: 'L3C consulting and resources' }
+        ],
+        alternatives: "If you want full tax-exempt status and don\'t need profit distribution, consider a 501(c)(3). If profit is equally important to mission, a Benefit Corporation might fit better."
+      },
+      'partnership': {
+        icon: '👥',
+        title: 'General Partnership',
+        tagline: 'Simple shared ownership with trusted partners',
+        timeline: 'Same day',
+        cost: '$26-$100',
+        why: "You want to start a business with one or more partners and keep things simple. A general partnership is easy to form—no state filing required—though you should definitely create a written partnership agreement to prevent future conflicts.",
+        steps: [
+          { title: 'Choose Partners Carefully', desc: 'You\'ll share liability for each other\'s actions' },
+          { title: 'Draft Partnership Agreement', desc: 'Define profit-sharing, roles, exit terms (strongly recommended)' },
+          { title: 'Register Assumed Name', desc: 'If using a business name, file with County Register of Deeds ($26)' },
+          { title: 'Get EIN', desc: 'Required for partnerships, from IRS (free)' },
+          { title: 'Open Partnership Bank Account', desc: 'Keep business finances separate' }
+        ],
+        resources: [
+          { name: 'Small Business Center at Blue Ridge CC', desc: 'Free counseling on partnership agreements' },
+          { name: 'NC Bar Association', desc: 'Attorney referrals for partnership agreements' },
+          { name: 'SCORE Asheville', desc: 'Free mentoring for small businesses' }
+        ],
+        alternatives: "If you want liability protection, form a Multi-Member LLC instead (same tax treatment, better protection). For equal, democratic ownership, consider a Worker Cooperative."
+      },
+      'fiscal-sponsorship': {
+        icon: '🌱',
+        title: 'Fiscal Sponsorship',
+        tagline: 'Test your nonprofit idea before full formation',
+        timeline: 'Immediate to 2 weeks',
+        cost: '5-15% of donations',
+        why: "You want to pursue a charitable mission but aren\'t ready for the full commitment of forming a 501(c)(3). Fiscal sponsorship lets you receive tax-deductible donations through an established nonprofit while you build your track record.",
+        steps: [
+          { title: 'Define Your Project', desc: 'Clarify your charitable mission and activities' },
+          { title: 'Research Fiscal Sponsors', desc: 'Find sponsors whose mission aligns with yours' },
+          { title: 'Apply to Fiscal Sponsor', desc: 'Submit project proposal and budget' },
+          { title: 'Sign Agreement', desc: 'Understand fee structure and reporting requirements' },
+          { title: 'Begin Fundraising', desc: 'Donations go through sponsor, are tax-deductible' },
+          { title: 'Plan Your Graduation', desc: 'Work toward independent 501(c)(3) status if appropriate' }
+        ],
+        resources: [
+          { name: 'Blue Ridge Community Foundation', desc: 'Inquire about fiscal sponsorship options' },
+          { name: 'Community Foundation of Western NC', desc: 'Regional fiscal sponsorship programs' },
+          { name: 'NC Center for Nonprofits', desc: 'Resources on fiscal sponsorship' }
+        ],
+        alternatives: "Once you have a track record, consider forming your own 501(c)(3). If you want some profit potential, an L3C might be a better fit."
+      },
+      's-corp': {
+        icon: '📊',
+        title: 'S Corporation',
+        tagline: 'Corporate structure with pass-through taxation',
+        timeline: '2-4 weeks',
+        cost: '$125 + $25/year',
+        why: "You want the credibility and structure of a corporation while avoiding double taxation. S-Corp status can also help reduce self-employment taxes if you're paying yourself a salary. This works well for profitable businesses with growth ambitions.",
+        steps: [
+          { title: 'Form Corporation in NC', desc: 'File Articles of Incorporation ($125)', link: 'https://www.sosnc.gov/divisions/business_registration' },
+          { title: 'File IRS Form 2553', desc: 'Elect S-Corp status within 75 days of formation' },
+          { title: 'Create Bylaws', desc: 'Internal governance rules' },
+          { title: 'Hold Organizational Meeting', desc: 'Elect directors and officers' },
+          { title: 'Issue Stock', desc: 'Document ownership (max 100 shareholders, US only)' },
+          { title: 'Set Up Payroll', desc: 'Must pay yourself reasonable salary' }
+        ],
+        resources: [
+          { name: 'NC Secretary of State', desc: 'Corporation formation' },
+          { name: 'IRS S Corporation Information', desc: 'Federal S-Corp requirements' },
+          { name: 'Local CPA', desc: 'Tax planning for S-Corp benefits' }
+        ],
+        alternatives: "If you don\'t need the formality, an LLC can elect S-Corp tax treatment while being simpler to run. If you plan to seek venture capital, stay as a C-Corp."
+      },
+      'multi-stakeholder-coop': {
+        icon: '🏘️',
+        title: 'Multi-Stakeholder Cooperative',
+        tagline: 'Shared ownership across community groups',
+        timeline: '3-6 months',
+        cost: '$125+ plus extensive planning',
+        why: "You envision a business that serves multiple groups—workers, customers, and community members—and you want all of them to have a voice in governance. This is the most democratic and community-integrated structure, though it requires careful design.",
+        steps: [
+          { title: 'Identify Stakeholder Groups', desc: 'Who should have ownership and voice?' },
+          { title: 'Convene Stakeholders', desc: 'Build consensus on mission and structure' },
+          { title: 'Design Governance Structure', desc: 'How will different groups be represented?' },
+          { title: 'Draft Comprehensive Bylaws', desc: 'Document membership classes, voting rights, patronage' },
+          { title: 'File with NC Secretary of State', desc: 'As LLC or Corporation' },
+          { title: 'Recruit Initial Members', desc: 'Build membership across stakeholder groups' }
+        ],
+        resources: [
+          { name: 'Carolina Common Enterprise', desc: 'NC cooperative development expertise' },
+          { name: 'Sustainable Economies Law Center', desc: 'Multi-stakeholder coop legal resources' },
+          { name: 'Democracy at Work Institute', desc: 'Cooperative development support' }
+        ],
+        alternatives: "If one stakeholder group is primary, a simpler Worker Coop or Consumer Coop might be easier to launch. You can always add stakeholder classes later."
+      }
+    };
+
+    // Scoring logic
+    function calculateResult(answers) {
+      let scores = {
+        'sole-proprietorship': 0,
+        'llc': 0,
+        '501c3': 0,
+        'worker-coop': 0,
+        'benefit-corp': 0,
+        'l3c': 0,
+        'partnership': 0,
+        'fiscal-sponsorship': 0,
+        's-corp': 0,
+        'multi-stakeholder-coop': 0
+      };
+
+      // Motivation scoring
+      if (answers.motivation === 'income') { scores['sole-proprietorship'] += 2; scores['llc'] += 2; scores['s-corp'] += 1; }
+      if (answers.motivation === 'mission') { scores['501c3'] += 3; scores['l3c'] += 2; scores['benefit-corp'] += 1; }
+      if (answers.motivation === 'community') { scores['worker-coop'] += 3; scores['multi-stakeholder-coop'] += 2; }
+      if (answers.motivation === 'passion') { scores['sole-proprietorship'] += 2; scores['llc'] += 1; }
+
+      // Risk scoring
+      if (answers.risk === 'minimal') { scores['llc'] += 3; scores['s-corp'] += 2; scores['worker-coop'] += 1; }
+      if (answers.risk === 'moderate') { scores['llc'] += 1; scores['partnership'] += 1; }
+      if (answers.risk === 'comfortable') { scores['sole-proprietorship'] += 3; scores['partnership'] += 2; }
+
+      // Decision-making scoring
+      if (answers.decisions === 'solo') { scores['sole-proprietorship'] += 3; scores['llc'] += 2; }
+      if (answers.decisions === 'partner') { scores['partnership'] += 2; scores['llc'] += 2; }
+      if (answers.decisions === 'democratic') { scores['worker-coop'] += 3; scores['multi-stakeholder-coop'] += 3; }
+      if (answers.decisions === 'flexible') { scores['llc'] += 1; scores['benefit-corp'] += 1; }
+
+      // Profit orientation scoring
+      if (answers.profit === 'primary') { scores['llc'] += 2; scores['s-corp'] += 2; scores['sole-proprietorship'] += 1; }
+      if (answers.profit === 'balanced') { scores['benefit-corp'] += 3; scores['llc'] += 1; }
+      if (answers.profit === 'secondary') { scores['l3c'] += 3; scores['benefit-corp'] += 1; }
+      if (answers.profit === 'none') { scores['501c3'] += 3; scores['fiscal-sponsorship'] += 2; }
+
+      // Funding scoring
+      if (answers.funding === 'bootstrap') { scores['sole-proprietorship'] += 2; scores['llc'] += 1; }
+      if (answers.funding === 'loans') { scores['llc'] += 2; scores['s-corp'] += 1; }
+      if (answers.funding === 'investors') { scores['s-corp'] += 3; scores['benefit-corp'] += 1; }
+      if (answers.funding === 'grants') { scores['501c3'] += 3; scores['l3c'] += 2; scores['fiscal-sponsorship'] += 2; }
+      if (answers.funding === 'members') { scores['worker-coop'] += 3; scores['multi-stakeholder-coop'] += 2; }
+
+      // Growth scoring
+      if (answers.growth === 'lifestyle') { scores['sole-proprietorship'] += 2; scores['llc'] += 1; }
+      if (answers.growth === 'local') { scores['llc'] += 2; scores['worker-coop'] += 1; }
+      if (answers.growth === 'scale') { scores['s-corp'] += 2; scores['llc'] += 1; }
+      if (answers.growth === 'impact') { scores['501c3'] += 2; scores['benefit-corp'] += 2; scores['multi-stakeholder-coop'] += 1; }
+
+      // Team scoring
+      if (answers.team === 'solo') { scores['sole-proprietorship'] += 3; scores['llc'] += 2; }
+      if (answers.team === 'cofounders') { scores['partnership'] += 2; scores['llc'] += 2; }
+      if (answers.team === 'workers') { scores['worker-coop'] += 3; }
+      if (answers.team === 'community') { scores['multi-stakeholder-coop'] += 3; scores['501c3'] += 1; }
+
+      // Tax scoring
+      if (answers.taxes === 'simple') { scores['sole-proprietorship'] += 2; scores['llc'] += 1; }
+      if (answers.taxes === 'passthrough') { scores['llc'] += 2; scores['s-corp'] += 2; scores['partnership'] += 1; }
+      if (answers.taxes === 'optimize') { scores['s-corp'] += 2; }
+      if (answers.taxes === 'exempt') { scores['501c3'] += 3; scores['fiscal-sponsorship'] += 2; }
+
+      // Find highest score
+      let maxScore = 0;
+      let result = 'llc'; // default
+      for (let key in scores) {
+        if (scores[key] > maxScore) {
+          maxScore = scores[key];
+          result = key;
+        }
+      }
+      return result;
+    }
+
+    // State
+    let currentQuestion = 0;
+    let answers = {};
+    let history = [];
+
+    function renderQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById('section-label').textContent = q.section;
+      document.getElementById('question').textContent = q.question;
+      document.getElementById('context').textContent = q.context;
+
+      // Render progress
+      const progressContainer = document.getElementById('progress');
+      progressContainer.innerHTML = '';
+      questions.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'quiz-progress-dot';
+        if (i < currentQuestion) dot.classList.add('completed');
+        if (i === currentQuestion) dot.classList.add('active');
+        progressContainer.appendChild(dot);
+      });
+
+      // Render options
+      const optionsContainer = document.getElementById('options');
+      optionsContainer.innerHTML = '';
+      q.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.innerHTML = `<div class="option-label">${opt.label}</div><div class="option-desc">${opt.desc}</div>`;
+        btn.onclick = () => selectOption(q.id, opt.value);
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById('back-btn').classList.toggle('hidden', currentQuestion === 0);
+    }
+
+    function selectOption(questionId, value) {
+      history.push({ question: currentQuestion, answers: {...answers} });
+      answers[questionId] = value;
+
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function goBack() {
+      if (history.length > 0) {
+        const prev = history.pop();
+        currentQuestion = prev.question;
+        answers = prev.answers;
+        renderQuestion();
+      }
+    }
+
+    function resetQuiz() {
+      currentQuestion = 0;
+      answers = {};
+      history = [];
+      document.getElementById('quiz-container').classList.remove('hidden');
+      document.getElementById('results-container').classList.add('hidden');
+      renderQuestion();
+    }
+
+    function showResults() {
+      const resultKey = calculateResult(answers);
+      const result = results[resultKey];
+
+      document.getElementById('quiz-container').classList.add('hidden');
+      document.getElementById('results-container').classList.remove('hidden');
+
+      document.getElementById('results-icon').textContent = result.icon;
+      document.getElementById('results-title').textContent = result.title;
+      document.getElementById('results-tagline').textContent = result.tagline;
+      document.getElementById('results-timeline').textContent = '⏱️ ' + result.timeline;
+      document.getElementById('results-cost').textContent = '💵 ' + result.cost;
+      document.getElementById('why-text').textContent = result.why;
+
+      // Render steps
+      let stepsHTML = '';
+      result.steps.forEach((step, i) => {
+        stepsHTML += `
+          <div class="step-item">
+            <div class="step-number">${i + 1}</div>
+            <div class="step-content">
+              <h4>${step.title}</h4>
+              <p>${step.desc}</p>
+              ${step.link ? `<a href="${step.link}" target="_blank" rel="noopener">Visit Resource →</a>` : ''}
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById('steps-container').innerHTML = stepsHTML;
+
+      // Render resources
+      let resourcesHTML = '';
+      result.resources.forEach(res => {
+        resourcesHTML += `
+          <div style="margin-bottom: 1rem;">
+            <strong style="color: var(--charcoal);">${res.name}</strong>
+            <p style="font-size: 0.9rem; color: var(--charcoal); opacity: 0.7; margin: 0.25rem 0 0 0;">${res.desc}</p>
+          </div>
+        `;
+      });
+      document.getElementById('resources-container').innerHTML = resourcesHTML;
+
+      document.getElementById('alternatives-text').textContent = result.alternatives;
+
+      window.scrollTo(0, 0);
+    }
+
+    // Initialize
+    renderQuestion();
+  </script>
+
+</body>
+</html>

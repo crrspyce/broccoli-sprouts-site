@@ -1,0 +1,18 @@
+BROCCOLI SPROUTS - B12 WEBSITE GENERATOR INPUT
+================================================
+
+Use this in a regular Claude chat with the prompt:
+"Use the B12 Website Generator to create a website with this info:"
+
+---
+
+BUSINESS NAME:
+Broccoli Sprouts
+
+DESCRIPTION (997 characters):
+Broccoli Sprouts is Brevard, NC's comprehensive business startup ecosystem for Transylvania County entrepreneurs. We offer three pathways: (1) The Business Pipeline—an interactive decision tree guiding aspiring entrepreneurs through selecting the right business structure, from sole proprietorships to worker cooperatives, with NC-specific filing requirements and local resources. (2) The Resource Guide—covering 26 business formation types including LLCs, 501(c)(3) nonprofits, benefit corporations, L3Cs, and cooperative structures, with step-by-step instructions, timeline estimates, and costs. (3) Cross County Collections—a partnership program connecting established local businesses with SAFE of Transylvania County's curated secondhand merchandise, transforming shops throughout the region into a community-wide treasure hunt supporting domestic violence survivors. Our tagline: "Growing local businesses like we grow local food: with patience, community, and good soil." Services include business formation guidance, community resources, maker space access, micro-loans, apprenticeship networks, and cooperative development support.
+
+---
+
+ALTERNATIVE SHORTER VERSION (496 characters):
+Broccoli Sprouts helps Transylvania County entrepreneurs start businesses through three pathways: The Business Pipeline (interactive decision tree for choosing business structures with NC-specific guidance), The Resource Guide (comprehensive coverage of 26 formation types from LLCs to cooperatives), and Cross County Collections (partnership program placing SAFE's curated secondhand merchandise in local shops). Based in Brevard, NC. Tagline: "Growing local businesses like we grow local food."

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross County Collections | Partnership Application</title>
+  <style>
+    :root {
+      --sprout-green: #4a7c59;
+      --dark-green: #2d4a35;
+      --cream: #f5f0e6;
+      --warm-brown: #8b6914;
+      --terracotta: #c9693c;
+      --charcoal: #2d2d2d;
+      --mustard: #d4a533;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f9f9f9; min-height: 100vh; }
+
+    .header { background: var(--dark-green); color: var(--cream); padding: 1.5rem 2rem; border-bottom: 3px solid var(--mustard); display: flex; align-items: center; gap: 0.75rem; }
+    .header span { font-size: 2rem; }
+    .header h1 { font-size: 1.5rem; font-family: Georgia, serif; }
+    .header p { font-size: 0.85rem; opacity: 0.9; }
+
+    .intro { background: var(--sprout-green); color: var(--cream); padding: 2rem; text-align: center; }
+    .intro h2 { font-family: Georgia, serif; margin-bottom: 0.75rem; }
+    .intro p { max-width: 600px; margin: 0 auto; line-height: 1.6; opacity: 0.95; }
+
+    .progress { display: flex; justify-content: center; gap: 1rem; padding: 1.5rem; background: var(--cream); border-bottom: 1px solid #ddd; flex-wrap: wrap; }
+    .progress-step { display: flex; align-items: center; gap: 0.5rem; }
+    .progress-num { width: 32px; height: 32px; border-radius: 50%; background: #ddd; color: var(--charcoal); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; }
+    .progress-num.active { background: var(--sprout-green); color: var(--cream); }
+    .progress-num.done { background: var(--sprout-green); color: var(--cream); }
+    .progress-label { font-size: 0.85rem; color: #999; }
+    .progress-label.active { color: var(--dark-green); }
+    .progress-line { width: 30px; height: 2px; background: #ddd; }
+    .progress-line.done { background: var(--sprout-green); }
+
+    .form-container { max-width: 700px; margin: 0 auto; padding: 2rem; background: white; min-height: 500px; }
+    .form-container h2 { font-family: Georgia, serif; color: var(--dark-green); margin-bottom: 0.5rem; }
+    .form-container > p { color: var(--charcoal); opacity: 0.8; margin-bottom: 2rem; }
+
+    .field { margin-bottom: 1.5rem; }
+    .field label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark-green); font-family: Georgia, serif; }
+    .field input, .field select, .field textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--sprout-green); border-radius: 3px; font-size: 1rem; font-family: inherit; }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .checkbox-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-top: 0.5rem; }
+    .checkbox-label { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--cream); border: 1px solid #ddd; border-radius: 3px; cursor: pointer; font-size: 0.9rem; }
+    .checkbox-label:hover { border-color: var(--sprout-green); }
+
+    .next-steps { background: var(--cream); border: 1px solid var(--sprout-green); padding: 1.5rem; margin: 2rem 0 1rem; }
+    .next-steps h4 { font-family: Georgia, serif; color: var(--dark-green); margin-bottom: 0.5rem; }
+    .next-steps ol { margin: 0; padding-left: 1.25rem; line-height: 1.8; }
+
+    .nav-buttons { display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ddd; }
+    .btn { padding: 0.75rem 1.5rem; cursor: pointer; font-family: Georgia, serif; font-size: 1rem; border-radius: 3px; }
+    .btn-back { background: transparent; border: 1px solid var(--sprout-green); color: var(--sprout-green); }
+    .btn-next { background: var(--sprout-green); border: none; color: var(--cream); }
+    .btn-submit { background: var(--mustard); border: none; color: var(--charcoal); font-weight: bold; }
+
+    .confirmation { text-align: center; padding: 3rem 2rem; }
+    .confirmation .check { width: 80px; height: 80px; background: var(--sprout-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 2.5rem; color: var(--cream); }
+    .confirmation h2 { font-family: Georgia, serif; color: var(--dark-green); }
+    .confirmation p { color: var(--charcoal); max-width: 500px; margin: 1rem auto; line-height: 1.6; }
+    .confirmation .quote { background: var(--cream); padding: 1.5rem; margin-top: 2rem; max-width: 400px; margin-left: auto; margin-right: auto; font-family: Georgia, serif; font-style: italic; color: var(--dark-green); }
+
+    .footer { background: var(--charcoal); color: var(--cream); padding: 1.5rem; text-align: center; margin-top: 2rem; }
+    .footer p { font-size: 0.9rem; }
+    .footer .small { font-size: 0.8rem; opacity: 0.7; margin-top: 0.5rem; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <span>🥦</span>
+    <div>
+      <h1>Cross County Collections</h1>
+      <p>Partnership Application</p>
+    </div>
+  </header>
+
+  <div id="intro-section" class="intro">
+    <h2>Join the Treasure Hunt</h2>
+    <p>Cross County Collections places curated SAFE merchandise in complementary retail environments throughout Transylvania County. Your store becomes part of a community-wide shopping experience where every purchase supports survivors.</p>
+  </div>
+
+  <div class="progress" id="progress-bar">
+    <div class="progress-step">
+      <div class="progress-num active" id="prog-1">1</div>
+      <span class="progress-label active" id="label-1">Business Info</span>
+    </div>
+    <div class="progress-line" id="line-1"></div>
+    <div class="progress-step">
+      <div class="progress-num" id="prog-2">2</div>
+      <span class="progress-label" id="label-2">Retail Environment</span>
+    </div>
+    <div class="progress-line" id="line-2"></div>
+    <div class="progress-step">
+      <div class="progress-num" id="prog-3">3</div>
+      <span class="progress-label" id="label-3">Partnership Fit</span>
+    </div>
+    <div class="progress-line" id="line-3"></div>
+    <div class="progress-step">
+      <div class="progress-num" id="prog-4">4</div>
+      <span class="progress-label" id="label-4">Contact</span>
+    </div>
+  </div>
+
+  <main class="form-container" id="form-container">
+
+    <!-- Step 1 -->
+    <div id="step-1" class="step">
+      <h2>Tell Us About Your Business</h2>
+      <p>We want to learn about you and your business so we can find the right partnership fit.</p>
+
+      <div class="field">
+        <label>Business Name *</label>
+        <input type="text" id="businessName" placeholder="e.g., Mountain Threads Boutique">
+      </div>
+      <div class="field">
+        <label>Owner/Primary Contact Name *</label>
+        <input type="text" id="ownerName" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label>Type of Business *</label>
+        <select id="businessType">
+          <option value="">Select your business type...</option>
+          <option value="clothing-boutique">Clothing Boutique</option>
+          <option value="outdoor-recreation">Outdoor/Recreation Retailer</option>
+          <option value="gym-fitness">Gym or Fitness Center</option>
+          <option value="home-goods">Home Goods Store</option>
+          <option value="travel-agency">Travel Agency</option>
+          <option value="salon-spa">Salon or Spa</option>
+          <option value="cafe-restaurant">Cafe or Restaurant</option>
+          <option value="bookshop">Bookshop</option>
+          <option value="art-gallery">Art Gallery or Studio</option>
+          <option value="general-retail">General Retail</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Business Address *</label>
+        <input type="text" id="streetAddress" placeholder="Street address" style="margin-bottom: 0.5rem;">
+        <input type="text" id="city" placeholder="City (e.g., Brevard, Rosman, Lake Toxaway)">
+      </div>
+      <div class="field">
+        <label>How long have you been in business?</label>
+        <select id="yearsInBusiness">
+          <option value="">Select...</option>
+          <option value="less-than-1">Less than 1 year</option>
+          <option value="1-3">1-3 years</option>
+          <option value="3-5">3-5 years</option>
+          <option value="5-10">5-10 years</option>
+          <option value="10+">10+ years</option>
+        </select>
+      </div>
+
+      <div class="nav-buttons">
+        <div></div>
+        <button class="btn btn-next" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step-2" class="step hidden">
+      <h2>Your Retail Environment</h2>
+      <p>Help us understand your store so we can curate merchandise that complements what you already offer.</p>
+
+      <div class="field">
+        <label>What products or services do you currently offer? *</label>
+        <textarea id="productsServices" placeholder="Briefly describe your main products/services..."></textarea>
+      </div>
+      <div class="field">
+        <label>Who are your typical customers? (Select all that apply)</label>
+        <div class="checkbox-grid" id="customers-grid">
+          <label class="checkbox-label"><input type="checkbox" value="Local residents"> Local residents</label>
+          <label class="checkbox-label"><input type="checkbox" value="Tourists/visitors"> Tourists/visitors</label>
+          <label class="checkbox-label"><input type="checkbox" value="Outdoor enthusiasts"> Outdoor enthusiasts</label>
+          <label class="checkbox-label"><input type="checkbox" value="Young professionals"> Young professionals</label>
+          <label class="checkbox-label"><input type="checkbox" value="Retirees"> Retirees</label>
+          <label class="checkbox-label"><input type="checkbox" value="Families"> Families</label>
+          <label class="checkbox-label"><input type="checkbox" value="Women (primary)"> Women (primary)</label>
+          <label class="checkbox-label"><input type="checkbox" value="Health/wellness focused"> Health/wellness focused</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Estimated weekly foot traffic</label>
+        <select id="footTraffic">
+          <option value="">Select...</option>
+          <option value="under-50">Under 50 customers/week</option>
+          <option value="50-100">50-100 customers/week</option>
+          <option value="100-250">100-250 customers/week</option>
+          <option value="250-500">250-500 customers/week</option>
+          <option value="500+">500+ customers/week</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>What type of display space could you offer?</label>
+        <select id="displayType">
+          <option value="">Select...</option>
+          <option value="rack">Clothing rack or fixture</option>
+          <option value="shelf">Shelf or display case</option>
+          <option value="corner">Dedicated corner or nook</option>
+          <option value="wall">Wall space</option>
+          <option value="window">Window display</option>
+          <option value="counter">Counter space</option>
+          <option value="flexible">Flexible, open to suggestions</option>
+        </select>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-back" onclick="prevStep()">← Back</button>
+        <button class="btn btn-next" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="step-3" class="step hidden">
+      <h2>Partnership Fit</h2>
+      <p>Help us understand what merchandise would work in your space and why this partnership matters to you.</p>
+
+      <div class="field">
+        <label>What SAFE merchandise categories would complement your store? *</label>
+        <div class="checkbox-grid" id="merch-grid">
+          <label class="checkbox-label"><input type="checkbox" value="Women's fashion"> Women's fashion</label>
+          <label class="checkbox-label"><input type="checkbox" value="Men's clothing"> Men's clothing</label>
+          <label class="checkbox-label"><input type="checkbox" value="Outdoor/hiking apparel"> Outdoor/hiking apparel</label>
+          <label class="checkbox-label"><input type="checkbox" value="Athleisure"> Athleisure</label>
+          <label class="checkbox-label"><input type="checkbox" value="Accessories"> Accessories</label>
+          <label class="checkbox-label"><input type="checkbox" value="Handbags/purses"> Handbags/purses</label>
+          <label class="checkbox-label"><input type="checkbox" value="Travel items"> Travel items</label>
+          <label class="checkbox-label"><input type="checkbox" value="Shoes/footwear"> Shoes/footwear</label>
+          <label class="checkbox-label"><input type="checkbox" value="Home decor"> Home decor</label>
+          <label class="checkbox-label"><input type="checkbox" value="Books"> Books</label>
+          <label class="checkbox-label"><input type="checkbox" value="Vintage/collectibles"> Vintage/collectibles</label>
+          <label class="checkbox-label"><input type="checkbox" value="Seasonal items"> Seasonal items</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>Why do you want to partner with Cross County Collections? *</label>
+        <textarea id="whyPartner" placeholder="Tell us what draws you to this partnership..."></textarea>
+      </div>
+      <div class="field">
+        <label>How do you see this partnership benefiting your business and the community?</label>
+        <textarea id="communityVision" placeholder="Share your vision for what this could become..."></textarea>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-back" onclick="prevStep()">← Back</button>
+        <button class="btn btn-next" onclick="nextStep()">Continue →</button>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div id="step-4" class="step hidden">
+      <h2>Logistics & Contact</h2>
+      <p>Final details so we can follow up and start the conversation.</p>
+
+      <div class="field">
+        <label>When would you ideally like to start?</label>
+        <select id="startDate">
+          <option value="">Select...</option>
+          <option value="asap">As soon as possible</option>
+          <option value="1-month">Within the next month</option>
+          <option value="1-3-months">1-3 months from now</option>
+          <option value="3-6-months">3-6 months from now</option>
+          <option value="exploring">Just exploring for now</option>
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Instagram Handle</label>
+          <input type="text" id="instagram" placeholder="@yourbusiness">
+        </div>
+        <div class="field">
+          <label>Facebook Page</label>
+          <input type="text" id="facebook" placeholder="facebook.com/yourbusiness">
+        </div>
+      </div>
+      <div class="field">
+        <label>Email Address *</label>
+        <input type="email" id="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label>Phone Number *</label>
+        <input type="tel" id="phone" placeholder="(828) 555-0123">
+      </div>
+      <div class="field">
+        <label>Best time to contact you</label>
+        <select id="contactTime">
+          <option value="">Select...</option>
+          <option value="morning">Morning (before 11am)</option>
+          <option value="midday">Midday (11am-2pm)</option>
+          <option value="afternoon">Afternoon (2pm-5pm)</option>
+          <option value="evening">Evening (after 5pm)</option>
+          <option value="email-only">Email only, please</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Anything else you'd like us to know?</label>
+        <textarea id="notes" placeholder="Questions, ideas, or additional context..."></textarea>
+      </div>
+
+      <div class="next-steps">
+        <h4>What Happens Next?</h4>
+        <ol>
+          <li>We'll review your application within 5 business days</li>
+          <li>A SAFE team member will reach out to schedule a conversation</li>
+          <li>We'll visit your space to discuss merchandise fit</li>
+          <li>Together, we'll design a display that works for your store</li>
+          <li>Training and launch coordination</li>
+        </ol>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-back" onclick="prevStep()">← Back</button>
+        <button class="btn btn-submit" onclick="submitForm()">Submit Application</button>
+      </div>
+    </div>
+
+    <!-- Confirmation -->
+    <div id="confirmation" class="confirmation hidden">
+      <div class="check">✓</div>
+      <h2>Application Received!</h2>
+      <p>Thank you for your interest in partnering with Cross County Collections. We're excited to explore how we can bring curated SAFE merchandise to your business.</p>
+      <p style="opacity: 0.8;">A member of our team will be in touch within 5 business days.</p>
+      <div class="quote">"Every purchase supports survivors. Every partnership strengthens our community."</div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <p>Cross County Collections is a program of SAFE of Transylvania County</p>
+    <p class="small">Questions? Contact us at info@safetransylvania.org</p>
+  </footer>
+
+  <script>
+    let currentStep = 1;
+
+    function updateProgress() {
+      for (let i = 1; i <= 4; i++) {
+        const num = document.getElementById('prog-' + i);
+        const label = document.getElementById('label-' + i);
+        const line = document.getElementById('line-' + (i - 1));
+
+        if (i < currentStep) {
+          num.classList.add('done');
+          num.textContent = '✓';
+          label.classList.add('active');
+          if (line) line.classList.add('done');
+        } else if (i === currentStep) {
+          num.classList.add('active');
+          num.classList.remove('done');
+          num.textContent = i;
+          label.classList.add('active');
+        } else {
+          num.classList.remove('active', 'done');
+          num.textContent = i;
+          label.classList.remove('active');
+          if (line) line.classList.remove('done');
+        }
+      }
+    }
+
+    function showStep(step) {
+      document.querySelectorAll('.step').forEach(s => s.classList.add('hidden'));
+      document.getElementById('step-' + step).classList.remove('hidden');
+      updateProgress();
+
+      // Show/hide intro
+      document.getElementById('intro-section').classList.toggle('hidden', step !== 1);
+    }
+
+    function nextStep() {
+      if (currentStep < 4) {
+        currentStep++;
+        showStep(currentStep);
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        showStep(currentStep);
+      }
+    }
+
+    function submitForm() {
+      document.querySelectorAll('.step').forEach(s => s.classList.add('hidden'));
+      document.getElementById('confirmation').classList.remove('hidden');
+      document.getElementById('progress-bar').classList.add('hidden');
+      document.getElementById('intro-section').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>
